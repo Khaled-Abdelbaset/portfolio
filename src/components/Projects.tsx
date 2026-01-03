@@ -38,7 +38,7 @@ const projects = [
       "Collaborated with designers and backend developers for optimized pages"
     ],
     tech: ["Vue.js", "Pinia", "Element Plus", "Bootstrap"],
-    featured: false,
+    featured: true,
     liveUrl: "https://www.pawsket.com/",
     githubUrl: null
   },
@@ -52,7 +52,7 @@ const projects = [
       "Modern, informative digital experience with Nuxt 4 and Tailwind CSS"
     ],
     tech: ["Nuxt 4", "Nuxt UI", "Nuxt Server", "Tailwind CSS"],
-    featured: false,
+    featured: true,
     liveUrl: "https://kec-site.neop.co/",
     githubUrl: null
   },
