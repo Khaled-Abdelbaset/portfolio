@@ -3,9 +3,10 @@ import { Github, Linkedin, Mail, MapPin, Phone, Download } from "lucide-react"
 
 const roles = [
   "Frontend Developer",
-  "Vue.js Expert",
+  "Vue.js/Nuxt.js Developer",
   "React Developer",
-  "UI/UX Enthusiast"
+  "UI/UX Enthusiast",
+  "DevOps Enthusiast"
 ]
 
 const Hero = () => {
@@ -191,14 +192,14 @@ const Hero = () => {
           </div>
 
           {/* Scroll indicator */}
-          <div
+          {/* <div
             className="absolute bottom-10 left-1/2 -translate-x-1/2 opacity-0 animate-fade-in"
             style={{ animationDelay: "0.8s" }}
           >
             <div className="w-6 h-10 rounded-full border-2 border-muted-foreground/30 flex items-start justify-center p-2">
               <div className="w-1 h-2 bg-primary rounded-full animate-bounce" />
             </div>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

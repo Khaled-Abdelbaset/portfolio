@@ -4,7 +4,7 @@ const skillCategories = [
   {
     icon: Code2,
     title: "Languages",
-    skills: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3/SCSS"],
+    skills: ["JavaScript (ES6+)", "Node.js", "TypeScript", "HTML5", "CSS3/SCSS"],
   },
   {
     icon: Palette,
@@ -14,7 +14,7 @@ const skillCategories = [
   {
     icon: Wrench,
     title: "UI Libraries",
-    skills: ["Tailwind CSS", "NuxtUI", "shadcn", "PrimeVue", "Element Plus", "Vuetify", "Bootstrap"],
+    skills: ["Tailwind CSS", "Bootstrap", "NuxtUI", "shadcn", "PrimeVue", "Element Plus", "Vuetify"],
   },
   {
     icon: Server,
