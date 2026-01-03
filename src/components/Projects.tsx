@@ -29,6 +29,55 @@ const projects = [
     githubUrl: null
   },
   {
+    title: "Pawsket - Pet Supplies E-commerce",
+    description:
+      "Responsive e-commerce platform for pet supplies with dynamic product listings, category pages, and interactive UI components.",
+    highlights: [
+      "Developed responsive frontend interfaces ensuring smooth UX across devices",
+      "Integrated cart and checkout UI with backend APIs for real-time updates",
+      "Collaborated with designers and backend developers for optimized pages"
+    ],
+    tech: ["Vue.js", "Pinia", "Element Plus", "Bootstrap"],
+    featured: false,
+    liveUrl: "https://www.pawsket.com/",
+    githubUrl: null
+  },
+  {
+    title: "KEC - Knowledge Economic City",
+    description:
+      "Official website of Knowledge Economic City, a large-scale urban development project in Madinah aligned with Saudi Vision 2030.",
+    highlights: [
+      "Showcases destinations, lifestyle offerings, and investment opportunities",
+      "Master-planned city combining residential, hospitality, retail, and business districts",
+      "Modern, informative digital experience with Nuxt 4 and Tailwind CSS"
+    ],
+    tech: ["Nuxt 4", "Nuxt UI", "Nuxt Server", "Tailwind CSS"],
+    featured: false,
+    liveUrl: "https://kec-site.neop.co/",
+    githubUrl: null
+  },
+  {
+    title: "Napeeh - Exam Management Platform",
+    description:
+      "Exam management platform with component-based architecture, delivering enhanced scalability and performance across all user roles.",
+    highlights: [
+      "Led migration from monolithic architecture to SPA",
+      "Implemented component-based architecture for maintainable code",
+      "Ensured cross-browser compatibility and optimized performance"
+    ],
+    tech: [
+      "Nuxt 4",
+      "Nuxt UI",
+      "tailwindcss",
+      "Pinia",
+      "RESTful APIs",
+      "HTML/CSS"
+    ],
+    featured: false,
+    liveUrl: "https://napeeh.netlify.app/",
+    githubUrl: null
+  },
+  {
     title: "Zad Agency",
     description:
       "High-performance, multilingual website with Nuxt3, leveraging SSR for fast load times and enhanced SEO.",
