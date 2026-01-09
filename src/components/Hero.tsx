@@ -4,7 +4,7 @@ import { Github, Linkedin, Mail, MapPin, Phone, Download } from "lucide-react"
 const roles = [
   "Frontend Developer",
   "Vue/Nuxt Developer",
-  "React Developer",
+  "Angular Developer",
   "UI/UX Enthusiast",
   "DevOps Enthusiast"
 ]
