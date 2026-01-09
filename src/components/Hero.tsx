@@ -102,7 +102,7 @@ const Hero = () => {
             className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed opacity-0 animate-fade-in"
             style={{ animationDelay: "0.3s" }}
           >
-            Frontend Developer with{" "}
+            Mid-Level Frontend Developer with{" "}
             <span className="text-primary font-semibold">+2 years</span> of
             experience designing scalable apps, optimizing performance, and
             delivering high-quality user interfaces.
