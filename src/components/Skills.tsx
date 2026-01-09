@@ -9,7 +9,7 @@ const skillCategories = [
   {
     icon: Palette,
     title: "Frontend",
-    skills: ["Vue.js", "Nuxt.js", "React", "Angular"],
+    skills: ["Vue.js", "Nuxt.js", "Angular", "React"],
   },
   {
     icon: Wrench,
@@ -23,7 +23,7 @@ const skillCategories = [
   },
 ];
 
-const stateManagement = ["Pinia", "Vuex", "Redux", "RxJS"];
+const stateManagement = ["Pinia", "Vuex", "RxJS", "Redux"];
 
 const Skills = () => {
   return (
