@@ -63,6 +63,21 @@ const experiences = [
       "Delivered multiple production-ready applications for clients"
     ],
     tech: ["Vue.js", "Nuxt.js", "Pinia", "Vuetify", "Tailwind"]
+  },
+  {
+    company: "Napeeh",
+    companyUrl: null,
+    role: "Frontend Developer (Freelance)",
+    location: "Jeddah, Saudi Arabia",
+    period: "03/2024 – 09/2025",
+    current: false,
+    visible: true,
+    highlights: [
+      "Led migration from monolithic architecture to SPA improving performance and scalability",
+      "Implemented component-based architecture for maintainable and reusable code",
+      "Developed exam management features with role-based access for students and administrators"
+    ],
+    tech: ["Nuxt 4", "Nuxt UI", "Tailwind CSS", "Pinia", "RESTful APIs"]
   }
 ]
 
