@@ -11,12 +11,12 @@ const rawPortfolio = {
       "Software Engineer with 3+ years building web products, focused on frontend with a practical backend background (REST APIs, auth flows, integration, and deployment). I ship customer-facing software in BI, fintech, and operations—partnering with teams from data contracts to polished, real-time interfaces.",
     skillsSubtitle:
       "Strong UI engineering and TypeScript; comfortable collaborating on APIs, server integration, and delivery when the product needs full-stack ownership.",
-    location: "Egypt, Saudi Arabia, UAE",
+    location: "Egypt",
     availability: "Available for opportunities",
     logoMonogram: "KA",
     cvDownloadUrl:
       "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing",
-    liveUrl: "",
+    liveUrl: "https://khaled-abdelbaset-portfolio.netlify.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
     email: "khaledabdelbaset98@gmail.com",
     phone: "+20 155 466 0341",
@@ -224,7 +224,7 @@ const rawPortfolio = {
       liveUrl: null,
       githubUrl: null,
       proofNote:
-        "Private product (innovaDigits). Live demo and repository are not public; details on request.",
+        "Proprietary innovaDigits product—no public live URL or hosted demo. Walkthrough, scope, and stack can be discussed on request.",
       caseStudy: {
         slug: "zakaadash",
         problem:
@@ -243,7 +243,7 @@ const rawPortfolio = {
           "Seconds from prompt to saved dashboard for analysts; business-facing features shipped with documented acceptance paths, not ad hoc demos",
         ],
         constraints:
-          "Production URLs and source are proprietary to innovaDigits. Demo, stack, and architecture on request.",
+          "Production URLs and hosted demos are not public. I can walk through flows, architecture, and impact on request.",
         architectureNotes:
           "Deliberate monolith-to-modular boundary: domain routes and lazy chunks per capability, shared auth and API middleware, and contract-stable query layers so product modules evolve independently. Implementation stack is listed on the project card.",
       },
@@ -277,7 +277,7 @@ const rawPortfolio = {
       liveUrl: null,
       githubUrl: null,
       proofNote:
-        "Private club portal. Live demo and repository are not public; walkthrough and details on request.",
+        "Private club deployment—no public live URL or demo. Walkthrough and discussion available on request.",
       caseStudy: {
         slug: "zulfi-portal",
         problem:
@@ -296,9 +296,65 @@ const rawPortfolio = {
           "Explorable video and 3D moments tied to data—not slide decks",
         ],
         constraints:
-          "Client portal on private infrastructure. Demos and code are not publicly hosted; walkthrough on request.",
+          "Live links and hosted demos are not public. Work and product flows can be discussed on request.",
         architectureNotes:
           "Football module as an embeddable catalog of preprocessed reports—shared query caching, chart builders, video playback, and bilingual UI. Implementation stack is listed on the project card.",
+      },
+    },
+    {
+      id: "architecture-compass",
+      title: "Architecture Compass — Enterprise Architecture Platform",
+      description:
+        "Enterprise architecture management product—portfolio, data, integrations, and governance in one leadership-grade workspace with maps, health metrics, and bilingual delivery.",
+      highlights: [
+        "70+ routed modules: applications, capabilities, data architecture, technologies, roadmaps, security, and admin",
+        "EA dashboard—lifecycle and risk charts, capability coverage, governance queue, and architecture health signals",
+        "Graph views for integration maps, hierarchy, and dependency analysis with interactive pan/zoom",
+        "Data architecture studio—entities, diagrams, connections, audits, and structured workspace navigation",
+        "Role-aware admin: users, financial permissions, lookups, branding, and technology compliance warnings",
+        "Arabic/English UI with RTL-safe layout, configurable org branding, and import/export flows",
+      ],
+      tech: [
+        "React 19",
+        "TypeScript",
+        "TanStack Router",
+        "TanStack Start",
+        "TanStack Query",
+        "Tailwind CSS 4",
+        "Vite",
+        "Zod",
+        "React Hook Form",
+        "XYFlow",
+        "Recharts",
+        "shadcn/ui",
+      ],
+      featured: true,
+      liveUrl: null,
+      githubUrl: null,
+      proofNote:
+        "Enterprise innovaDigits delivery—no public live URL or demo. My contribution and product walkthrough can be discussed on request.",
+      caseStudy: {
+        slug: "architecture-compass",
+        problem:
+          "The organization needed one place to document and govern enterprise architecture—application portfolios, data assets, integrations, and roadmaps—instead of scattered spreadsheets and static decks that leadership could not trust for decisions.",
+        role: "Frontend engineer contributing to Architecture Compass—the product shell, file-based routing across EA domains, graph-heavy views, and bilingual enterprise UX integrated with the .NET backend.",
+        approach: [
+          "Structured 70+ routes around EA domains (portfolio, capabilities, data, technologies, governance, security, admin) with a consistent app shell and grouped navigation",
+          "Built a leadership dashboard with health metrics, lifecycle and risk charts, capability coverage, and active governance queues",
+          "Delivered integration and hierarchy maps with interactive graph layouts for dependencies and cross-system flows",
+          "Implemented the data architecture workspace—entities, diagrams, connections, audits, and import flows with shared table/form patterns",
+          "Added configurable branding, gov-style banner, notifications, and Arabic/English with RTL-safe layouts",
+          "Standardized complex CRUD with schema-validated forms and cached server state across modules",
+        ],
+        impact: [
+          "Architects, PMO, and leadership can scan architecture health and drill into records without switching tools",
+          "Visual maps make integration risk and hierarchy legible—beyond table-only inventories",
+          "Bilingual surface supports stakeholders in regional enterprise and public-sector contexts",
+        ],
+        constraints:
+          "No public live link or hosted demo. Scope, UI patterns, and outcomes can be discussed on request.",
+        architectureNotes:
+          "Full-stack EA product: file-based routing, shared query bootstrap, feature folders per domain (applications, data-architecture, technology, admin). Backend is .NET Clean Architecture with Aspire. Stack details are on the project card.",
       },
     },
     {
@@ -456,7 +512,7 @@ const rawPortfolio = {
       id: "location",
       type: "location",
       label: "Location",
-      value: "Egypt, Saudi Arabia, UAE",
+      value: "Egypt",
       href: null, 
     },
   ],
