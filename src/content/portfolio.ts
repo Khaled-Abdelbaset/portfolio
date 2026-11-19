@@ -513,7 +513,7 @@ const rawPortfolio = {
       type: "location",
       label: "Location",
       value: "Egypt",
-      href: null, 
+      href: null,
     },
   ],
   socialLinks: [
