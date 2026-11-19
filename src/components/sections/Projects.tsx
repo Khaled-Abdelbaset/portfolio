@@ -17,7 +17,7 @@ export function Projects() {
             Featured <span className="heading-accent">Projects</span>
           </>
         }
-        subtitle="AI, real-time data, and dense UIs—shipped with product teams in BI, sport, and fintech."
+        subtitle="AI, real-time data, and dense UIs - shipped with product teams in BI, sport, and fintech."
       />
 
       <div className="grid lg:grid-cols-2 gap-8 mb-12">

@@ -223,7 +223,7 @@ const rawPortfolio = {
       liveUrl: null,
       githubUrl: null,
       proofNote:
-        "Proprietary innovaDigits product—no public live URL or hosted demo. Walkthrough, scope, and stack can be discussed on request.",
+        "Proprietary innovaDigits product - no public live URL. Demo, walkthrough, scope, and stack can be discussed on request.",
       caseStudy: {
         slug: "zakaadash",
         problem:
@@ -276,7 +276,7 @@ const rawPortfolio = {
       liveUrl: null,
       githubUrl: null,
       proofNote:
-        "Private club deployment—no public live URL or demo. Walkthrough and discussion available on request.",
+        "Private club deployment - no public live URL. Demo ,walkthrough and discussion available on request.",
       caseStudy: {
         slug: "zulfi-portal",
         problem:
@@ -331,7 +331,7 @@ const rawPortfolio = {
       liveUrl: null,
       githubUrl: null,
       proofNote:
-        "Enterprise innovaDigits delivery—no public live URL or demo. My contribution and product walkthrough can be discussed on request.",
+        "Enterprise innovaDigits delivery - no public live URL. My contribution and product demo can be discussed on request.",
       caseStudy: {
         slug: "architecture-compass",
         problem:
@@ -351,7 +351,7 @@ const rawPortfolio = {
           "Bilingual surface supports stakeholders in regional enterprise and public-sector contexts",
         ],
         constraints:
-          "No public live link or hosted demo. Scope, UI patterns, and outcomes can be discussed on request.",
+          "No public live link. Demo, scope, UI patterns, and outcomes can be discussed on request.",
         architectureNotes:
           "Full-stack EA product: file-based routing, shared query bootstrap, feature folders per domain (applications, data-architecture, technology, admin). Backend is .NET Clean Architecture with Aspire. Stack details are on the project card.",
       },
