@@ -4,13 +4,13 @@
 
 Software engineer portfolio (frontend-focused, backend-aware). One page for experience, projects, skills, and contact; longer **case studies** at `/work/:slug` for selected work.
 
-| | |
-|---|---|
-| **Live** | https://khaled-abdelbaset-portfolio.netlify.app/ |
-| **Repo** | https://github.com/Khaled-Abdelbaset/portfolio |
+|              |                                                                                                    |
+| ------------ | -------------------------------------------------------------------------------------------------- |
+| **Live**     | https://khaled-abdelbaset-portfolio.netlify.app/                                                   |
+| **Repo**     | https://github.com/Khaled-Abdelbaset/portfolio                                                     |
 | **CV (PDF)** | [Google Drive](https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing) |
-| **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
-| **Email** | khaledabdelbaset98@gmail.com |
+| **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/                                                     |
+| **Email**    | khaledabdelbaset98@gmail.com                                                                       |
 
 Hosted on **Netlify** (static build from `dist/`). The contact form expects [Netlify Forms](https://docs.netlify.com/forms/setup/) enabled on that site.
 
@@ -40,14 +40,14 @@ npm run dev
 
 Dev server: **http://localhost:8080** (see `vite.config.ts`).
 
-| Script | What it does |
-|--------|----------------|
-| `npm run dev` | Vite dev server |
-| `npm run build` | Typecheck + production build → `dist/` |
-| `npm run preview` | Serve `dist/` locally |
-| `npm run check` | `typecheck` + `lint` + `build` |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | `tsc -b --noEmit` |
+| Script              | What it does                           |
+| ------------------- | -------------------------------------- |
+| `npm run dev`       | Vite dev server                        |
+| `npm run build`     | Typecheck + production build → `dist/` |
+| `npm run preview`   | Serve `dist/` locally                  |
+| `npm run check`     | `typecheck` + `lint` + `build`         |
+| `npm run lint`      | ESLint                                 |
+| `npm run typecheck` | `tsc -b --noEmit`                      |
 
 ---
 
