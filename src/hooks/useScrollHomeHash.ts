@@ -7,11 +7,13 @@ export function useScrollHomeHash() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    if (pathname !== "/" || !hash) return;
+    if (pathname !== "/") return;
+    const target = hash || window.location.hash;
+    if (!target) return;
 
     let cancelled = false;
     const run = () => {
-      if (!cancelled) scrollToSection(hash);
+      if (!cancelled) scrollToSection(target);
     };
 
     const outer = requestAnimationFrame(() => {

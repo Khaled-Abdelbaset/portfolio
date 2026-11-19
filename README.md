@@ -10,7 +10,7 @@ Software engineer portfolio (frontend-focused, backend-aware). One page for expe
 | **Live (Netlify)** | https://khaled-abdelbaset-portfolio.netlify.app/ |
 | **Live (Vercel)** | https://portfolio-tau-bay-23.vercel.app/ |
 | **Repo** | https://github.com/Khaled-Abdelbaset/portfolio |
-| **CV (PDF)** | [Google Drive](https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing) |
+| **CV (PDF)** | On the live site: `/Khaled_Abdelbaset_Soliman_Resume.pdf` (source: `main.cv.tex`; header portfolio link → [Vercel `/#projects`](https://portfolio-tau-bay-23.vercel.app/#projects)) |
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 

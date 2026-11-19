@@ -14,8 +14,7 @@ const rawPortfolio = {
     location: "Egypt",
     availability: "Available for opportunities",
     logoMonogram: "KA",
-    cvDownloadUrl:
-      "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing",
+    cvDownloadUrl: "/Khaled_Abdelbaset_Soliman_Resume.pdf",
     liveUrl: "https://khaled-abdelbaset-portfolio.netlify.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
     email: "khaledabdelbaset98@gmail.com",

@@ -1,0 +1,399 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\classesList}[4]{
+    \item\small{
+        {#1 #2 #3 #4 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+% \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+%   \textbf{\href{http://sourabhbajaj.com/}{\Large Sourabh Bajaj}} & Email : \href{mailto:sourabh@sourabhbajaj.com}{sourabh@sourabhbajaj.com}\\
+%   \href{http://sourabhbajaj.com/}{http://www.sourabhbajaj.com} & Mobile : +1-123-456-7890 \\
+% \end{tabular*}
+
+\begin{center}
+    {\Huge \scshape Khaled Abdelbaset Soliman} \\ \vspace{10pt}
+    {\Large Software Engineer} \\ \vspace{5pt}
+
+    \href{https://linkedin.com/in/khaled-abdelbaset}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin}}  ~
+    \href{https://github.com/Khaled-Abdelbaset}{\raisebox{-0.2\height}\faGithub\ \underline{github.com}} ~
+    \href{mailto:khaledabdelbaset98@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{khaledabdelbaset98@gmail.com}} ~
+    \href{https://portfolio-tau-bay-23.vercel.app/\#projects}{\raisebox{-0.2\height}\faGlobe\ \underline{portfolio}} \\
+    \vspace{8pt}
+
+    \small
+    \href{tel:+201554660341}{\raisebox{-0.2\height}\faPhone\ +20 155 466 0341} ~
+    \raisebox{-0.2\height}\faMapMarker\ Egypt \\ \vspace{4pt}
+\end{center}
+
+
+%-----------SUMMARY-----------
+\section{Professional Summary}
+\small
+Software Engineer (frontend-focused) with 3+ years shipping customer-facing products in BI, fintech, and enterprise operations. Experienced in modular architectures, real-time data UIs, bilingual RTL/LTR delivery, and production deployments (CI/CD, Nginx, PM2). Strong collaborator with product and QA on acceptance-driven releases.
+% Frontend Developer with expertise in Vue.js, Nuxt.js, and React. Experienced in optimizing SEO, deploying applications (Nginx, Apache, PM2), and building responsive, scalable web solutions. Skilled in leveraging Nuxt.js' server-side rendering (SSR) capabilities to optimize application SEO and improve search visibility. Adept at debugging complex issues and crafting responsive, user-centric web applications. Demonstrates exceptional problem-solving capabilities, collaborative teamwork, and a commitment to delivering innovative and scalable digital solutions.
+
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Open Source Applications Development - ITI - 9 Month Program}{10/2023 -- 07/2024}
+      {Ministry of Communications and Information Technology}{Mansoura, Egypt}
+  \resumeSubHeadingListEnd
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Faculty of Engineering - Bachelor In Engineering}{09/2016 -- 06/2021}
+      {Mansoura University}{Mansoura, Egypt}
+  \resumeSubHeadingListEnd
+
+%------RELEVANT COURSEWORK-------
+% \section{Relevant Coursework}
+%     %\resumeSubHeadingListStart
+%         \begin{multicols}{4}
+%             \begin{itemize}[itemsep=-5pt, parsep=3pt]
+%                 \item\small Data Structures
+%                 \item Software Methodology
+%                 \item Algorithms Analysis
+%                 \item Database Management
+%                 \item Artificial Intelligence
+%                 \item Internet Technology
+%                 \item Systems Programming
+%                 \item Computer Architecture
+%             \end{itemize}
+%         \end{multicols}
+%         \vspace*{2.0\multicolsep}
+%     %\resumeSubHeadingListEnd
+
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {\href{https://innovadigits.com/}{innovaDigits}}{01/2026 -- Present}
+  {Frontend Developer}{Mansoura, Egypt}
+  \resumeItemListStart
+    \resumeItem{Spearheaded a complete architectural refactor of a legacy BI codebase into a modular, highly scalable \textbf{Feature-Driven Architecture} across 14+ domain modules, standardizing components, styles, services, and state layers.}
+    \resumeItem{Engineered an \textbf{Agentic AI Chatbot with SSE streaming} that parses structured LLM output actions to programmatically construct, configure, and persist multi-chart BI dashboards in under 3 seconds.}
+    \resumeItem{Authored a custom \textbf{Vite programmatic build engine} compiling isolated feature sub-apps into zero-dependency, single-file offline interactive HTML exports.}
+    \resumeItem{Integrated \textbf{Real-Time Socket.IO \& STOMP WebSockets} with \textbf{TanStack Vue Query v5}, automating live UI widget cache invalidation and re-fetching upon backend database mutation events.}
+    \resumeItem{Optimized frontend build performance by configuring \textbf{Rollup manual chunk splitting} and Esbuild dead-code stripping, reducing main bundle size by over \textbf{40\%} and boosting initial page load speeds.}
+    \resumeItem{\textbf{Tech:} Vue 3.5, TypeScript, Vite 7, Pinia, TanStack Vue Query, Tailwind CSS 4, PrimeVue 4, ECharts, AG Grid, WebSockets (Socket.IO/STOMP), AI SDK, React 19, TanStack Router, Git, CI/CD}
+  \resumeItemListEnd
+
+    \resumeSubheading
+    {\href{https://neop.sa}{Neop}}{04/2025 -- 01/2026}
+    {Frontend Developer}{Mansoura, Egypt}
+\resumeItemListStart
+  \resumeItem{Developed and maintained large-scale, production-grade web applications with multi-language and RTL/LTR support, focusing on scalability, accessibility, and consistent user experience.}
+  \resumeItem{Implemented complex modules including dynamic form builders, financial dashboards, advanced authentication flows, and e-commerce/booking systems.}
+  \resumeItem{Refactored legacy codebases into modular, maintainable architectures by creating reusable UI components, shared composables, design-system patterns, and improving overall code quality.}
+  % \resumeItem{Optimized performance with lazy loading, code-splitting, route-aware caching, and debounced API requests, significantly improving load times and responsiveness.}
+  \resumeItem{Managed deployments using Vite, Nuxt, PM2, and Nginx, maintaining multi-environment CI/CD pipelines and automating build and release processes.}
+  % \resumeItem{Leveraged AI tools such as GitHub Copilot for rapid prototyping and refactoring, and MCP for automating development tasks and extracting UI specifications from Figma designs to accelerate implementation.}
+  \resumeItem{\textbf{Tech:} Vue 3, Nuxt 4, Pinia, PrimeVue, Nuxt UI, shadcn, Tailwind CSS, i18n, REST APIs, Git/GitLab, PM2, CI/CD}
+\resumeItemListEnd
+     \vspace{5pt}
+     
+
+  % \resumeSubheading
+  %   {\href{https://rzain.com}{Rzain (part-time)}}{02/2025 -- 06/2025}
+  %   {Frontend Developer}{Istanbul, Turkey}
+  %   \resumeItemListStart
+  %     \resumeItem{\textbf{ERP System Development:}}
+  %     \resumeItem{Developed and maintained an enterprise resource planning (ERP) system for accounting and construction management.}
+  %     \resumeItem{\textbf{Key Contributions:}}
+  %     \resumeItem{Implemented complex data visualization dashboards for financial and project tracking.}
+  %     \resumeItem{Built responsive UI components with PrimeVue to ensure consistent user experience across modules.}
+  %     \resumeItem{Optimized application performance through lazy loading and efficient state management.}
+  %     \resumeItem{Integrated with backend APIs to handle large datasets and real-time updates.}
+  %     \resumeItem{\textbf{Tech:} {Vue.js, PrimeVue, Element Plus, Pinia, RESTful APIs, Chart.js, Git/GitLab}}
+  %   \resumeItemListEnd
+  %   \vspace{5pt}
+
+  \resumeSubheading
+    {\href{https://spider-te8.com}{Spider Tech}}{09/2024 -- 03/2025}
+    {Frontend Developer}{Mansoura, Egypt}
+    \resumeItemListStart
+  \resumeItem{Developed responsive and interactive web applications using Vue.js and Nuxt.js.}
+  \resumeItem{Integrated APIs and collaborated with backend teams to ensure smooth data flows across modules.}
+  \resumeItem{Improved UI/UX through layout optimization, component reusability, and performance enhancements.}
+  \resumeItem{Delivered multiple production-ready applications for clients, improving engagement and usability.}
+  \resumeItem{\textbf{Tech:} Vue.js, Nuxt.js, Pinia/Vuex, Vuetify, Tailwind, Bootstrap, REST APIs}
+\resumeItemListEnd
+  \resumeSubheading
+    {\href{https://napeeh.netlify.app/}{Napeeh}}{03/2024 -- 09/2025}
+    {Frontend Developer (Remote)}{Jeddah, Saudi Arabia}
+    \resumeItemListStart
+      \resumeItem{Led migration from monolithic architecture to SPA, improving performance and scalability across student and admin roles.}
+      \resumeItem{Implemented component-based architecture, role-based access for exam management, and cross-browser optimization.}
+      \resumeItem{\textbf{Tech:} Nuxt 4, Nuxt UI, Pinia, Tailwind CSS, REST APIs}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+    \vspace{-5pt}
+    \resumeSubHeadingListStart
+
+  \resumeProjectHeading
+     {\textbf{ZakaaDash - AI-Powered Enterprise BI} $|$ \emph{Vue 3.5, TypeScript, Vite, AI SDK}}{01/2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{\textbf{Architectural Modernization \& Refactoring}: Transformed a monolithic, unorganized legacy platform into a modular, scalable architecture by refactoring styles, reusable components, and feature-driven modules (\texttt{chatbot}, \texttt{aml}, \texttt{etl}, \texttt{dashboard}, \texttt{dataModeling}).}
+        \resumeItem{Architected a scalable enterprise BI platform supporting 12+ ingestion engines (SQL, REST, Python, Solr, SPARQL, CKAN) with real-time analytics dashboards and dynamic ETL processing.}
+        \resumeItem{Designed an \textbf{Agentic LLM Workflow} using Server-Sent Events (SSE) that interprets natural language prompt actions to generate complete, multi-sheet BI dashboards end-to-end.}
+        \resumeItem{Engineered a \textbf{Dual-Vite Build Pipeline} that compiles dynamic sub-features into standalone bundles, embedding state into zero-dependency offline interactive HTML exports.}
+        \resumeItem{Implemented \textbf{Real-Time Server State Synchronization} by binding Socket.IO \texttt{db-watcher} change events directly with TanStack Vue Query cache invalidation keys.}
+        \resumeItem{Built client-side algorithmic ERD diagramming to compute and layout complex multi-table database schemas.}
+        \resumeItem{Integrated multimodal computer vision APIs for automated chart theme generation, AI-powered column cleaning recommendations, and real-time narrative chart insights.}
+        \resumeItem{\textbf{Automated Machine Learning Studio}: Built a seven-step AutoML workflow for classification and regression (\texttt{expert} / \texttt{non\_expert}) covering dataset binding, scored feature selection, streamed training progress, and live metric charts.}
+        \resumeItem{\textbf{Warehouse ETL Pipeline}: Designed a scoped ETL wizard over tables, views, and stored procedures for fact and dimension selection, suggested relations, streamed cleaning and load progress, and summary or detail export review.}
+      \resumeItemListEnd
+
+       \resumeProjectHeading
+          {\textbf{Enterprise Architecture Platform} $|$ \emph{React 19, TypeScript, TanStack Router, TanStack Query}}{09/2026 -- Present}
+       \resumeItemListStart
+          \resumeItem{Contributed to enterprise architecture product with 70+ routed modules: application portfolio, data architecture, integration maps, governance, and bilingual AR/EN UI.}
+          \resumeItem{Built leadership dashboards, graph-based hierarchy views, and schema-validated CRUD flows (proprietary; walkthrough on request).}
+        \resumeItemListEnd
+        \vspace{-13pt}
+
+       \resumeProjectHeading
+          {\textbf{\href{https://saaf.neop.co/}{SAAF - Fund Management Platform}} $|$ \emph{Vue.js 3, Vite, Pinia, PrimeVue, Element Plus, i18n}}{12/2025} 
+       \resumeItemListStart
+          \resumeItem{Architected a large-scale financial platform with 50+ operational modules including fund management, KYC workflows, investor onboarding, and multi-currency banking.}
+          \resumeItem{Built a complete portfolio system with order lifecycles, holdings tracking, and market value updates.}
+          \resumeItem{Developed a dynamic Chart of Accounts with journal entries, general ledger reports, and automated double-entry bookkeeping.}
+          \resumeItem{Implemented a dynamic KYC engine with conditional logic, multi-step flows, and compliance-driven approval processes.}
+        \resumeItemListEnd
+        \vspace{-13pt}
+
+        \resumeProjectHeading
+           {\textbf{\href{https://jeblah-site.neop.co/}{Jeblah Website}} $|$ \emph{Nuxt4, Vue.js, TypeScript, Pinia, Nuxt UI, i18n}}{08/2025} 
+          \resumeItemListStart
+              \resumeItem{Developed a multilingual booking and e-commerce platform with full RTL/LTR support.}
+              \resumeItem{Implemented booking workflows, galleries, reviews, recommendations, and product catalog features.}
+              \resumeItem{Built authentication with OTP verification, session persistence, and protected routes.}
+        \resumeItemListEnd
+         
+        \vspace{-13pt}
+
+        % \resumeProjectHeading
+        %   {\textbf{\href{https://yuthri.org}{Yuthri.org}} $|$ \emph{Nuxt3, Vue.js, Vuetify, Pinia, i18n}}{11/2024} 
+        %   \resumeItemListStart
+        %     \resumeItem{Developed Yuthri.org, a multi-language platform offering online and offline courses with recorded lessons, interactive quizzes, and progress tracking.}
+        %     \resumeItem{Implemented a responsive and user-friendly interface with Right-to-Left (RTL) and Left-to-Right (LTR) support, catering to diverse audiences.}
+        %     \resumeItem{Integrated dynamic features such as lesson playback, quiz submissions, course progress visualization, and user reviews with instructor replies for each lesson.}
+        %     \resumeItem{Built an inquiry system for students to ask questions about lessons, enabling instructors to respond directly within the platform.}
+        %     \resumeItem{Customized Vuetify components to maintain consistent branding and ensure an intuitive user experience.}
+        %     \resumeItem{Optimized application performance, accessibility, and SEO to improve user engagement and search visibility.}
+        %     \resumeItem{Collaborated with backend developers to seamlessly integrate RESTful APIs for managing course content, quizzes, reviews, and inquiries.}
+        %   \resumeItemListEnd
+        %   \vspace{-13pt}
+
+        % \resumeProjectHeading
+        %   {\textbf{\href{https://bawani-elsharq.spider-te8.com/ar}{Bawani Elsharq}} $|$ \emph{Nuxt2, Vue.js, Vuetify, VueX, i18n}}{10/2024} 
+        %   \resumeItemListStart
+        %     \resumeItem{Built a robust business platform tailored to showcase services and projects with a focus on modern, minimalist UI/UX design.}
+        %     \resumeItem{Streamlined user workflows by implementing intuitive navigation and interactive layouts for better client engagement.}
+        %     \resumeItem{Focused on modular development, creating reusable components and scalable architecture for long-term maintenance.}
+        %     \resumeItem{Prioritized SEO and accessibility with optimized routing, meta tags, ensuring broad reach and usability.}
+        %   \resumeItemListEnd
+        %   \vspace{-13pt} 
+
+      % \resumeProjectHeading
+      %     {\textbf{\href{https://github.com/Khaled-Abdelbaset/worldwise}{WorldWise}} $|$ \emph{React, HTML, CSS}}{08/2024}
+      %     \resumeItemListStart
+      %       \resumeItem{Developed an interactive map feature that allows users to click on countries to save cities, along with personal notes and dates visited.}
+      %       \resumeItem{Implemented lazy loading and bundle splitting to enhance performance and reduce initial load times.}
+      %       \resumeItem{Utilized React Router for seamless navigation and Context API for efficient state management across the application.}
+      %     \resumeItemListEnd
+      %     \vspace{-13pt}
+
+    % \resumeProjectHeading
+%   {\textbf{\href{https://github.com/MedhatElbesy/SwiftBuy}{SwiftBuy}} $|$ \emph{Angular 17, TypeScript, RxJS, Bootstrap}}{06/2024}
+% \resumeItemListStart
+%   \resumeItem{Built a responsive e-commerce web app using Angular 17 standalone components and TypeScript, including authentication, dynamic product browsing, and real-time cart management.}
+%   \resumeItem{Developed an admin dashboard with role-based access (AuthGuard, AdminGuard), supporting product CRUD with image uploads and order tracking.}
+%   \resumeItem{Integrated RESTful APIs using HttpClient, utilizing JWT authentication, authorization headers, and RxJS for asynchronous state handling.}
+% \resumeItemListEnd
+
+  % \vspace{-13pt}
+
+      % \resumeProjectHeading
+      %  {\textbf{\href{https://github.com/MedhatElbesy/Restaurants-Reservations}{Dining Tables Reservation}} $|$ \emph{React, Bootstrap, Material UI, Laravel}}{07/2024}
+      %     \resumeItemListStart
+      %     \resumeItem{Developed a responsive React frontend using Bootstrap and Material UI for managing restaurant reservations and viewing restaurant details.}
+      %     \resumeItem{Implemented reservation forms, booking calendars, and table management with real-time updates to enhance user engagement.}
+      %     \resumeItem{Optimized performance using React Context API and Redux for state management and lazy loading for faster load times and smoother interactions.}
+      %   \resumeItemListEnd
+
+
+      % \resumeProjectHeading
+      %     {\textbf{\href{https://github.com/Khaled-Abdelbaset/popcorn-movies-app}{Popcorn Movies App}} $|$ \emph{React, HTML, CSS}}{06/2024}
+      %     \resumeItemListStart
+      %       \resumeItem{A comprehensive movie discovery platform that allows users to browse, rate, and review movies.}
+      %       \resumeItem{ Users can watch trailers, create personalized watchlists, and engage with a community of movie enthusiasts.}
+      %     \resumeItemListEnd
+      %     \vspace{-13pt}
+      % \resumeProjectHeading
+          % {\textbf{\href{https://github.com/MedhatElbesy/Django-Project}{Crowd-Funding Web app}} $|$ \emph{ Vue.js, Bootstrap }}{04/2024}
+          % \resumeItemListStart
+          %   \resumeItem{Crowd-Funding is a donation app where I worked as a member of frontend team.}
+          %   \resumeItem{Allow users to create and donate to fundraising projects.}
+          % \resumeItemListEnd
+        % \resumeProjectHeading
+        %   {\textbf{\href{https://github.com/Khaled-Abdelbaset/Nursery-System}{Nursery Sysytem}} $|$ \emph{Node.js, MongoDB}}{March 2024}
+        %   \resumeItemListStart
+        %     \resumeItem{Aims to create a RESTFUL API backend for a nursery system.}
+        %     \resumeItem{The system has one administrator, teachers, and children.}
+        %   \resumeItemListEnd
+    \resumeSubHeadingListEnd
+\vspace{8pt}
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[label=\textbullet{}]
+  \item \textbf{Languages:} JavaScript (ES6+), TypeScript, HTML/CSS
+  \item \textbf{Frontend:} Vue.js, Nuxt.js, React, Angular
+  \item \textbf{UI Libraries:} Tailwind CSS, NuxtUI, shadcn, PrimeVue, Element Plus, Vuetify, Bootstrap
+   \item \textbf{AI \& LLM Integration:} Server-Sent Events (SSE), Vercel AI SDK, Agentic Workflows, Prompt Engineering.
+  \item \textbf{State Management:} Pinia, Vuex, TanStack Query, Redux, Zod Schemas, Vuelidate
+  \item \textbf{Tools:} Vite, Webpack, Git/GitLab, CI/CD
+  \item \textbf{Deployment:} Nginx, Apache, PM2, Linux
+\end{itemize}
+
+%-----------Personal Skills-----------
+%\section{Personal Skills}
+%\begin{multicols}{3}
+%\begin{itemize}[label=\textbullet{}]
+   % \item communication and teamwork skills
+   % \item Strong problem-solving abilities
+    % \item Adaptability and quick learning
+  %  \item Attention to details
+%\end{itemize}
+%\end{multicols}
+
+%-----------Languages-----------
+\section{Languages}
+\begin{multicols}{2}
+\begin{itemize}[label=\textbullet{}]
+    \item Arabic (Native)
+    \item English (Professional working proficiency)
+\end{itemize}
+\end{multicols}
+
+%-------------------------------------------
+\end{document}
