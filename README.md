@@ -14,7 +14,7 @@ Software engineer portfolio (frontend-focused, backend-aware). One page for expe
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 
-Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at Netlify for SEO. Use the Netlify deployment if you need the **contact form** ([Netlify Forms](https://docs.netlify.com/forms/setup/) must be enabled there).
+Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** Vercel uses `POST /api/contact` (Resend email); Netlify uses [Netlify Forms](https://docs.netlify.com/forms/setup/) via `netlify.toml` (`VITE_CONTACT_FORM_PROVIDER=netlify`).
 
 ---
 
@@ -78,15 +78,27 @@ src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
 
 ---
 
-## Deploy (Netlify or Vercel)
+## Deploy (Vercel primary, Netlify optional)
 
 1. **Build command:** `npm run build`
 2. **Output directory:** `dist`
-3. **Netlify only — forms:** `public/contact.html` is a static form detector; enable Netlify Forms so the React contact POST (`form-name=contact`) is accepted.
 
-**Vercel:** import the repo, use the same build settings; no extra config required for a static SPA.
+### Vercel (default — contact form)
 
-Keep **`siteMeta.liveUrl`** in `portfolio.ts` set to your primary public URL (currently Netlify) so canonical + `og:url` stay consistent when the app hydrates.
+- `vercel.json` is included (SPA rewrites + `api/` serverless functions).
+- Set **environment variables** on the Vercel project:
+  - `RESEND_API_KEY` — from [Resend](https://resend.com/) (verify your sending domain for production `from` address).
+  - `CONTACT_TO_EMAIL` — inbox for messages (default: site email in `portfolio.ts`).
+  - `CONTACT_FROM_EMAIL` — e.g. `Portfolio <hello@yourdomain.com>` (must be allowed in Resend).
+- Default build uses `VITE_CONTACT_FORM_PROVIDER=vercel` (no override needed).
+- Local full-stack test: `npx vercel dev` (plain `npm run dev` does not serve `/api/contact`).
+
+### Netlify (legacy / backup)
+
+- `netlify.toml` sets `VITE_CONTACT_FORM_PROVIDER=netlify`.
+- Enable **Netlify Forms**; `public/contact.html` registers the `contact` form at build time.
+
+Keep **`siteMeta.liveUrl`** in `portfolio.ts` on your primary public URL (Vercel) so canonical + `og:url` stay consistent.
 
 ---
 

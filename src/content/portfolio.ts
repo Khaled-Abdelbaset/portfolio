@@ -15,7 +15,7 @@ const rawPortfolio = {
     availability: "Available for opportunities",
     logoMonogram: "KA",
     cvDownloadUrl: "/Khaled_Abdelbaset_Soliman_Resume.pdf",
-    liveUrl: "https://khaled-abdelbaset-portfolio.netlify.app",
+    liveUrl: "https://portfolio-tau-bay-23.vercel.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
     email: "khaledabdelbaset98@gmail.com",
     phone: "+20 155 466 0341",

@@ -10,6 +10,9 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+.env
+.env.*
+!.env.example
 *.local
 *.tsbuildinfo
 
@@ -31,3 +34,4 @@ skills-lock.json
 *.njsproj
 *.sln
 *.sw?
+.vercel

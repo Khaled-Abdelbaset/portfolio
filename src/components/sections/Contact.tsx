@@ -4,7 +4,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { contactInfo, socialLinks } from "@/content/portfolio";
+import { isNetlifyContactForm } from "@/lib/contact-form-config";
 import { contactFormSchema, type ContactFormValues } from "@/lib/contact-form-schema";
+import { submitContactForm } from "@/lib/submit-contact-form";
 import { Section } from "@/components/shared/Section";
 import { SectionHeader } from "@/components/shared/SectionHeader";
 import { SocialLinks } from "@/components/shared/SocialLinks";
@@ -39,35 +41,25 @@ export function Contact() {
     },
   });
 
+  const netlifyForm = isNetlifyContactForm();
+
   const onSubmit = async (values: ContactFormValues) => {
     setIsSubmitting(true);
     try {
-      const body = new URLSearchParams({
-        "form-name": "contact",
-        name: values.name,
-        email: values.email,
-        subject: values.subject,
-        message: values.message,
-      });
-
-      const response = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: body.toString(),
-      });
-
-      if (!response.ok) {
-        throw new Error("Form submission failed");
-      }
+      const honeypot =
+        document.querySelector<HTMLInputElement>('input[name="bot-field"]')?.value ?? "";
+      await submitContactForm(values, honeypot);
 
       toast.success("Message sent!", {
         description: "Thanks for reaching out. I'll get back to you soon.",
       });
       form.reset();
-    } catch {
-      toast.error("Failed to send message", {
-        description: "Please try again or email me directly.",
-      });
+    } catch (err) {
+      const description =
+        err instanceof Error && err.message !== "Form submission failed"
+          ? err.message
+          : "Please try again or email me directly.";
+      toast.error("Failed to send message", { description });
     } finally {
       setIsSubmitting(false);
     }
@@ -123,8 +115,12 @@ export function Contact() {
           <form
             name="contact"
             method="POST"
-            data-netlify="true"
-            data-netlify-honeypot="bot-field"
+            {...(netlifyForm
+              ? {
+                  "data-netlify": "true" as const,
+                  "data-netlify-honeypot": "bot-field",
+                }
+              : {})}
             onSubmit={form.handleSubmit(onSubmit)}
             aria-labelledby="contact-heading"
             aria-busy={isSubmitting}
