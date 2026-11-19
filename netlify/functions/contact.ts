@@ -1,5 +1,5 @@
 import type { Handler } from "@netlify/functions";
-import { processContactSubmission, type ContactPayload } from "../../contact-api/process-contact";
+import { processContactSubmission, type ContactPayload } from "../../server/contact/process-contact";
 
 function parseBody(raw: string | null): ContactPayload {
   if (!raw) return {};

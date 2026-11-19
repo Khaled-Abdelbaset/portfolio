@@ -1,4 +1,4 @@
-import { processContactSubmission, type ContactPayload } from "../contact-api/process-contact";
+import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact";
 
 type VercelRequest = {
   method?: string;

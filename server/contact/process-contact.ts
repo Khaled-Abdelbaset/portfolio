@@ -18,7 +18,7 @@ function asTrimmed(value: unknown, max: number): string {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Shared Resend delivery for Vercel and Netlify serverless handlers. */
+/** Server-only (Vercel api + Netlify functions). Never import from `src/`. */
 export async function processContactSubmission(payload: ContactPayload): Promise<ContactApiResult> {
   if (asTrimmed(payload.botField, 200)) {
     return { status: 200, body: { ok: true } };
@@ -38,12 +38,11 @@ export async function processContactSubmission(payload: ContactPayload): Promise
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL ?? "khaledabdelbaset98@gmail.com";
-  const from =
-    process.env.CONTACT_FROM_EMAIL ?? "Portfolio Contact <onboarding@resend.dev>";
+  const to = process.env.CONTACT_TO_EMAIL;
+  const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not set");
+  if (!apiKey || !to || !from) {
+    console.error("Missing RESEND_API_KEY, CONTACT_TO_EMAIL, or CONTACT_FROM_EMAIL");
     return { status: 503, body: { error: "Contact form is not configured" } };
   }
 

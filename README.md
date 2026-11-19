@@ -14,7 +14,7 @@ Software engineer portfolio (frontend-focused, backend-aware). One page for expe
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 
-Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** both use `POST /api/contact` → [Resend](https://resend.com/) (shared logic in `contact-api/`).
+Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** both use `POST /api/contact` → [Resend](https://resend.com/) (server logic in `server/contact/`).
 
 ---
 
@@ -85,18 +85,22 @@ src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
 
 ### Contact form (same on both hosts)
 
-Set these **environment variables** on **Vercel** and **Netlify** (Site → Environment variables):
+Set these on **Vercel** (Project → Settings → Environment Variables) and **Netlify** (Site → Environment variables):
 
 | Variable | Purpose |
 | -------- | ------- |
-| `RESEND_API_KEY` | Resend API key |
+| `RESEND_API_KEY` | Resend API key — **never** prefix with `VITE_` |
 | `CONTACT_TO_EMAIL` | Inbox for messages |
 | `CONTACT_FROM_EMAIL` | Verified Resend sender (e.g. `Portfolio <hello@yourdomain.com>`) |
+
+**Netlify important:** For each variable above, scope to **Functions** (and **Runtime** if offered). **Uncheck Build** so secrets are not present during `vite build` and are not compared against `dist/` (your public email already appears in the client bundle from `portfolio.ts`).
+
+Do not import `server/contact/` from any file under `src/`.
 
 - **Vercel:** `api/contact.ts` + `vercel.json` SPA rewrites.
 - **Netlify:** `netlify/functions/contact.ts` + redirect `/api/contact` → function (`netlify.toml`).
 
-Shared email logic: `contact-api/process-contact.ts`.
+Shared server logic: `server/contact/process-contact.ts`.
 
 **Local:** `npx vercel dev` or `npx netlify dev` (plain `npm run dev` does not serve `/api/contact`).
 
