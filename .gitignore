@@ -11,6 +11,15 @@ node_modules
 dist
 dist-ssr
 *.local
+*.tsbuildinfo
+
+# Agent / skills (local tooling)
+.agents/
+.codex/
+skills-lock.json
+
+# Impeccable local shots and live config
+.impeccable/
 
 # Editor directories and files
 .vscode/*
