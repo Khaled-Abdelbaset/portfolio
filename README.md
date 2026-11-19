@@ -1,73 +1,109 @@
-# Welcome to your Lovable project
+# Khaled Abdelbaset — Software Engineer Portfolio
 
-## Project info
+[![CI](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/Khaled-Abdelbaset/portfolio)](https://github.com/Khaled-Abdelbaset/portfolio/blob/main/LICENSE)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?logo=tailwindcss&logoColor=white)
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+Personal portfolio site for **Khaled Abdelbaset** — Software Engineer focused on frontend with backend fundamentals (3+ years), shipping with React, Vue, Nuxt, Angular, and modern web technologies. Token-based theming, strict TypeScript, accessible UI, and a lean component architecture.
 
-## How can I edit this code?
+## Links
 
-There are several ways of editing your application.
+| | |
+|---|---|
+| **Source** | [github.com/Khaled-Abdelbaset/portfolio](https://github.com/Khaled-Abdelbaset/portfolio) |
+| **CV** | [Resume PDF on Google Drive](https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing) |
+| **LinkedIn** | [khaled-abdelbaset](https://www.linkedin.com/in/khaled-abdelbaset/) |
 
-**Use Lovable**
+> Add your production URL to `siteMeta.liveUrl` in `src/content/portfolio.ts` and link it here when deployed.
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+## Features
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Design tokens** — Light/dark themes via CSS variables in `src/index.css` (`:root` / `.dark`); change primary/accent in one place
+- **Content layer** — Copy validated with Zod in `src/content/portfolio.ts`; product context in `PRODUCT.md`, visual system in `DESIGN.md` (Impeccable)
+- **Accessible navigation** — Skip link, mobile menu ARIA, reduced-motion–safe hero typewriter
+- **Contact form** — React Hook Form + Zod; Netlify Forms–compatible POST
+- **CI** — Lint, typecheck, and production build on every push
 
-**Use your preferred IDE**
+## Tech stack
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+| Layer | Tools |
+|-------|--------|
+| UI | React 19, shadcn/ui (Radix primitives), Lucide icons |
+| Styling | Tailwind CSS 4, CSS variables, `@theme inline` |
+| Forms | React Hook Form, Zod |
+| Routing | React Router 7 (SPA + hash section nav) |
+| Build | Vite 7, TypeScript 5.9, ESLint 9 |
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## Getting started
 
-Follow these steps:
+**Requirements:** Node.js **20+**
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/Khaled-Abdelbaset/portfolio.git
+cd portfolio
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+App runs at [http://localhost:8080](http://localhost:8080).
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Scripts
 
-**Use GitHub Codespaces**
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server |
+| `npm run build` | Typecheck + production build → `dist/` |
+| `npm run preview` | Preview production build |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | `tsc -b --noEmit` |
+| `npm run check` | `typecheck` + `lint` + `build` |
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## Project structure
 
-## What technologies are used for this project?
+```
+src/
+  content/          # portfolio.ts + Zod schemas (single source of truth)
+  components/
+    layout/         # Navbar, Footer
+    sections/       # Hero, Skills, Experience, Projects, Contact
+    shared/         # Section, ThemeToggle, SocialLinks, …
+    ui/             # shadcn primitives (button, form, input, …)
+  hooks/            # useTypewriter, useScrollSpy
+  lib/              # utils, constants, form schema
+  pages/            # Index, NotFound
+```
 
-This project is built with:
+## SEO & accessibility
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- **`DocumentMeta`** syncs title, description, Open Graph, Twitter, and canonical URL from `src/content/portfolio.ts` (`siteMeta`).
+- Set **`siteMeta.liveUrl`** (canonical / `og:url`) and optional **`siteMeta.ogImageUrl`** (1200×630 social preview) when deployed.
+- **JSON-LD** `Person` schema is injected on the home page for search engines.
+- Built-in: skip link, focus-visible rings, `aria-current` nav, mobile menu `inert`, reduced-motion fallbacks, form `autocomplete` + `aria-busy`.
 
-## How can I deploy this project?
+## Theming
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Edit brand colors in `src/index.css`:
 
-## Can I connect a custom domain to my Lovable project?
+- **Light theme** → `:root { --primary: …; --accent: …; }`
+- **Dark theme** → `.dark { … }`
 
-Yes, you can!
+Tailwind utilities (`bg-primary`, `text-muted-foreground`, etc.) map through `@theme inline`. Custom utilities (`.glass`, `.gradient-text`) live in the same file under `@layer components`.
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## Deployment
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Typical static host (Netlify, Vercel, Cloudflare Pages):
+
+1. **Build command:** `npm run build`
+2. **Publish directory:** `dist`
+3. **Contact form:** Static detector at `public/contact.html` — enable Netlify Forms on the site; the React form posts `application/x-www-form-urlencoded` to `/` with `form-name=contact`.
+
+## Updating content
+
+Edit **`src/content/portfolio.ts`** (validated by `src/content/schemas.ts`). Sections import from there — no copy in view files.
+
+## License
+
+[MIT](LICENSE) © Khaled Abdelbaset
