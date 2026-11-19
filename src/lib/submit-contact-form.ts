@@ -1,34 +1,11 @@
-import { getContactFormProvider } from "@/lib/contact-form-config";
 import type { ContactFormValues } from "@/lib/contact-form-schema";
 
+/** Vercel (`api/contact`) and Netlify (`netlify/functions/contact` + redirect) both use Resend. */
 export async function submitContactForm(
   values: ContactFormValues,
   honeypot: string,
 ): Promise<void> {
   if (honeypot.trim()) {
-    return;
-  }
-
-  const provider = getContactFormProvider();
-
-  if (provider === "netlify") {
-    const body = new URLSearchParams({
-      "form-name": "contact",
-      name: values.name,
-      email: values.email,
-      subject: values.subject,
-      message: values.message,
-    });
-
-    const response = await fetch("/", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: body.toString(),
-    });
-
-    if (!response.ok) {
-      throw new Error("Form submission failed");
-    }
     return;
   }
 

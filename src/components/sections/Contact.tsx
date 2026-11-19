@@ -4,7 +4,6 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { contactInfo, socialLinks } from "@/content/portfolio";
-import { isNetlifyContactForm } from "@/lib/contact-form-config";
 import { contactFormSchema, type ContactFormValues } from "@/lib/contact-form-schema";
 import { submitContactForm } from "@/lib/submit-contact-form";
 import { Section } from "@/components/shared/Section";
@@ -40,8 +39,6 @@ export function Contact() {
       message: "",
     },
   });
-
-  const netlifyForm = isNetlifyContactForm();
 
   const onSubmit = async (values: ContactFormValues) => {
     setIsSubmitting(true);
@@ -115,19 +112,12 @@ export function Contact() {
           <form
             name="contact"
             method="POST"
-            {...(netlifyForm
-              ? {
-                  "data-netlify": "true" as const,
-                  "data-netlify-honeypot": "bot-field",
-                }
-              : {})}
             onSubmit={form.handleSubmit(onSubmit)}
             aria-labelledby="contact-heading"
             aria-busy={isSubmitting}
             noValidate
             className="lg:col-span-3 surface-card rounded-2xl p-8"
           >
-            <input type="hidden" name="form-name" value="contact" />
             <p className="hidden" aria-hidden tabIndex={-1}>
               <label>
                 Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />

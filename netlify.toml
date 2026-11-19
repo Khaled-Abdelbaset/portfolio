@@ -2,5 +2,12 @@
   command = "npm run build"
   publish = "dist"
 
-[build.environment]
-  VITE_CONTACT_FORM_PROVIDER = "netlify"
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Same path as Vercel (`api/contact.ts`); Resend env vars required in Netlify UI.
+[[redirects]]
+  from = "/api/contact"
+  to = "/.netlify/functions/contact"
+  status = 200

@@ -14,7 +14,7 @@ Software engineer portfolio (frontend-focused, backend-aware). One page for expe
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 
-Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** Vercel uses `POST /api/contact` (Resend email); Netlify uses [Netlify Forms](https://docs.netlify.com/forms/setup/) via `netlify.toml` (`VITE_CONTACT_FORM_PROVIDER=netlify`).
+Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** both use `POST /api/contact` → [Resend](https://resend.com/) (shared logic in `contact-api/`).
 
 ---
 
@@ -78,25 +78,27 @@ src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
 
 ---
 
-## Deploy (Vercel primary, Netlify optional)
+## Deploy (Vercel or Netlify)
 
 1. **Build command:** `npm run build`
 2. **Output directory:** `dist`
 
-### Vercel (default — contact form)
+### Contact form (same on both hosts)
 
-- `vercel.json` is included (SPA rewrites + `api/` serverless functions).
-- Set **environment variables** on the Vercel project:
-  - `RESEND_API_KEY` — from [Resend](https://resend.com/) (verify your sending domain for production `from` address).
-  - `CONTACT_TO_EMAIL` — inbox for messages (default: site email in `portfolio.ts`).
-  - `CONTACT_FROM_EMAIL` — e.g. `Portfolio <hello@yourdomain.com>` (must be allowed in Resend).
-- Default build uses `VITE_CONTACT_FORM_PROVIDER=vercel` (no override needed).
-- Local full-stack test: `npx vercel dev` (plain `npm run dev` does not serve `/api/contact`).
+Set these **environment variables** on **Vercel** and **Netlify** (Site → Environment variables):
 
-### Netlify (legacy / backup)
+| Variable | Purpose |
+| -------- | ------- |
+| `RESEND_API_KEY` | Resend API key |
+| `CONTACT_TO_EMAIL` | Inbox for messages |
+| `CONTACT_FROM_EMAIL` | Verified Resend sender (e.g. `Portfolio <hello@yourdomain.com>`) |
 
-- `netlify.toml` sets `VITE_CONTACT_FORM_PROVIDER=netlify`.
-- Enable **Netlify Forms**; `public/contact.html` registers the `contact` form at build time.
+- **Vercel:** `api/contact.ts` + `vercel.json` SPA rewrites.
+- **Netlify:** `netlify/functions/contact.ts` + redirect `/api/contact` → function (`netlify.toml`).
+
+Shared email logic: `contact-api/process-contact.ts`.
+
+**Local:** `npx vercel dev` or `npx netlify dev` (plain `npm run dev` does not serve `/api/contact`).
 
 Keep **`siteMeta.liveUrl`** in `portfolio.ts` on your primary public URL (Vercel) so canonical + `og:url` stay consistent.
 
