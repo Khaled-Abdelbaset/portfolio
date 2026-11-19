@@ -110,6 +110,10 @@
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
+% Portfolio projects anchor: use \# in \href URLs (% starts a LaTeX comment; bare # is invalid in macros)
+\newcommand{\portfolioProjectsUrl}{https://portfolio-tau-bay-23.vercel.app/\#projects}
+\newcommand{\hrefPortfolioProjects}[1]{\href{\portfolioProjectsUrl}{\textbf{#1}}}
+
 %-------------------------------------------
 %%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -129,7 +133,7 @@
     \href{https://linkedin.com/in/khaled-abdelbaset}{\raisebox{-0.2\height}\faLinkedin\ \underline{linkedin}}  ~
     \href{https://github.com/Khaled-Abdelbaset}{\raisebox{-0.2\height}\faGithub\ \underline{github.com}} ~
     \href{mailto:khaledabdelbaset98@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{khaledabdelbaset98@gmail.com}} ~
-    \href{https://portfolio-tau-bay-23.vercel.app/\#projects}{\raisebox{-0.2\height}\faGlobe\ \underline{portfolio}} \\
+    \href{\portfolioProjectsUrl}{\raisebox{-0.2\height}\faGlobe\ \underline{portfolio}} \\
     \vspace{8pt}
 
     \small
@@ -194,7 +198,7 @@ Software Engineer (frontend-focused) with 3+ years shipping customer-facing prod
   \resumeItemListEnd
 
     \resumeSubheading
-    {\href{https://neop.sa}{Neop}}{04/2025 -- 01/2026}
+    {\href{https://neop.sa/}{Neop}}{04/2025 -- 01/2026}
     {Frontend Developer}{Mansoura, Egypt}
 \resumeItemListStart
   \resumeItem{Developed and maintained large-scale, production-grade web applications with multi-language and RTL/LTR support, focusing on scalability, accessibility, and consistent user experience.}
@@ -250,7 +254,7 @@ Software Engineer (frontend-focused) with 3+ years shipping customer-facing prod
     \resumeSubHeadingListStart
 
   \resumeProjectHeading
-     {\textbf{ZakaaDash - AI-Powered Enterprise BI} $|$ \emph{Vue 3.5, TypeScript, Vite, AI SDK}}{01/2026 -- Present}
+     {\hrefPortfolioProjects{ZakaaDash - AI-Powered Enterprise BI} $|$ \emph{Vue 3.5, TypeScript, Vite, AI SDK}}{01/2026 -- Present}
       \resumeItemListStart
         \resumeItem{\textbf{Architectural Modernization \& Refactoring}: Transformed a monolithic, unorganized legacy platform into a modular, scalable architecture by refactoring styles, reusable components, and feature-driven modules (\texttt{chatbot}, \texttt{aml}, \texttt{etl}, \texttt{dashboard}, \texttt{dataModeling}).}
         \resumeItem{Architected a scalable enterprise BI platform supporting 12+ ingestion engines (SQL, REST, Python, Solr, SPARQL, CKAN) with real-time analytics dashboards and dynamic ETL processing.}
@@ -264,7 +268,7 @@ Software Engineer (frontend-focused) with 3+ years shipping customer-facing prod
       \resumeItemListEnd
 
        \resumeProjectHeading
-          {\textbf{Enterprise Architecture Platform} $|$ \emph{React 19, TypeScript, TanStack Router, TanStack Query}}{09/2026 -- Present}
+          {\hrefPortfolioProjects{Enterprise Architecture Platform} $|$ \emph{React 19, TypeScript, TanStack Router, TanStack Query}}{09/2026 -- Present}
        \resumeItemListStart
           \resumeItem{Contributed to enterprise architecture product with 70+ routed modules: application portfolio, data architecture, integration maps, governance, and bilingual AR/EN UI.}
           \resumeItem{Built leadership dashboards, graph-based hierarchy views, and schema-validated CRUD flows (proprietary; walkthrough on request).}
@@ -272,7 +276,7 @@ Software Engineer (frontend-focused) with 3+ years shipping customer-facing prod
         \vspace{-13pt}
 
        \resumeProjectHeading
-          {\textbf{\href{https://saaf.neop.co/}{SAAF - Fund Management Platform}} $|$ \emph{Vue.js 3, Vite, Pinia, PrimeVue, Element Plus, i18n}}{12/2025} 
+          {\href{https://saaf.neop.co/}{\textbf{SAAF - Fund Management Platform}} $|$ \emph{Vue.js 3, Vite, Pinia, PrimeVue, Element Plus, i18n}}{12/2025} 
        \resumeItemListStart
           \resumeItem{Architected a large-scale financial platform with 50+ operational modules including fund management, KYC workflows, investor onboarding, and multi-currency banking.}
           \resumeItem{Built a complete portfolio system with order lifecycles, holdings tracking, and market value updates.}
@@ -282,7 +286,7 @@ Software Engineer (frontend-focused) with 3+ years shipping customer-facing prod
         \vspace{-13pt}
 
         \resumeProjectHeading
-           {\textbf{\href{https://jeblah-site.neop.co/}{Jeblah Website}} $|$ \emph{Nuxt4, Vue.js, TypeScript, Pinia, Nuxt UI, i18n}}{08/2025} 
+           {\href{https://jeblah-site.neop.co/}{\textbf{Jeblah Website}} $|$ \emph{Nuxt4, Vue.js, TypeScript, Pinia, Nuxt UI, i18n}}{08/2025} 
           \resumeItemListStart
               \resumeItem{Developed a multilingual booking and e-commerce platform with full RTL/LTR support.}
               \resumeItem{Implemented booking workflows, galleries, reviews, recommendations, and product catalog features.}
