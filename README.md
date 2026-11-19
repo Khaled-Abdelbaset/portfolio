@@ -1,25 +1,27 @@
 # Khaled Abdelbaset — Portfolio
 
-**Live site:** [khaled-abdelbaset-portfolio.netlify.app](https://khaled-abdelbaset-portfolio.netlify.app/)
+**Live (Netlify):** [khaled-abdelbaset-portfolio.netlify.app](https://khaled-abdelbaset-portfolio.netlify.app/)  
+**Live (Vercel):** [portfolio-tau-bay-23.vercel.app](https://portfolio-tau-bay-23.vercel.app/)
 
 Software engineer portfolio (frontend-focused, backend-aware). One page for experience, projects, skills, and contact; longer **case studies** at `/work/:slug` for selected work.
 
-|              |                                                                                                    |
-| ------------ | -------------------------------------------------------------------------------------------------- |
-| **Live**     | https://khaled-abdelbaset-portfolio.netlify.app/                                                   |
-| **Repo**     | https://github.com/Khaled-Abdelbaset/portfolio                                                     |
+| | |
+|---|---|
+| **Live (Netlify)** | https://khaled-abdelbaset-portfolio.netlify.app/ |
+| **Live (Vercel)** | https://portfolio-tau-bay-23.vercel.app/ |
+| **Repo** | https://github.com/Khaled-Abdelbaset/portfolio |
 | **CV (PDF)** | [Google Drive](https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=sharing) |
-| **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/                                                     |
-| **Email**    | khaledabdelbaset98@gmail.com                                                                       |
+| **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
+| **Email** | khaledabdelbaset98@gmail.com |
 
-Hosted on **Netlify** (static build from `dist/`). The contact form expects [Netlify Forms](https://docs.netlify.com/forms/setup/) enabled on that site.
+Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at Netlify for SEO. Use the Netlify deployment if you need the **contact form** ([Netlify Forms](https://docs.netlify.com/forms/setup/) must be enabled there).
 
 ---
 
 ## What you’ll find on the site
 
 - **Home** — intro, skills, experience timeline, featured projects, contact
-- **Case studies** — e.g. `/work/zakaadash`, `/work/zulfi-portal` (problem, role, approach, impact)
+- **Case studies** — e.g. `/work/zakaadash`, `/work/zulfi-portal`, `/work/architecture-compass` (problem, role, approach, impact)
 - **Legal** — `/privacy`, `/terms`
 - **Theme** — light/dark (Warm Workshop palette; see `DESIGN.md`)
 
@@ -76,13 +78,15 @@ src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
 
 ---
 
-## Deploy (Netlify)
+## Deploy (Netlify or Vercel)
 
 1. **Build command:** `npm run build`
-2. **Publish directory:** `dist`
-3. **Forms:** `public/contact.html` is a static form detector; enable Netlify Forms so the React contact POST (`form-name=contact`) is accepted.
+2. **Output directory:** `dist`
+3. **Netlify only — forms:** `public/contact.html` is a static form detector; enable Netlify Forms so the React contact POST (`form-name=contact`) is accepted.
 
-After deploy, keep **`siteMeta.liveUrl`** in `portfolio.ts` aligned with the production URL (canonical + `og:url` when the app hydrates).
+**Vercel:** import the repo, use the same build settings; no extra config required for a static SPA.
+
+Keep **`siteMeta.liveUrl`** in `portfolio.ts` set to your primary public URL (currently Netlify) so canonical + `og:url` stay consistent when the app hydrates.
 
 ---
 
