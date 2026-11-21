@@ -360,7 +360,7 @@ const rawPortfolio = {
       id: "saaf",
       title: "SAAF - Fund Management Platform",
       description:
-        "Neop fintech surface—50+ modules for funds, KYC, portfolios, and multi-currency operations in one cohesive product shell.",
+        "Fintech surface—50+ modules for funds, KYC, portfolios, and multi-currency operations in one cohesive product shell.",
       highlights: [
         "Order-to-holding portfolio flows with live market value and lifecycle tracking",
         "Dynamic KYC engine: conditional steps and compliance-driven approvals at scale",
@@ -369,7 +369,7 @@ const rawPortfolio = {
       ],
       tech: ["Vue.js 3", "Vite", "Pinia", "PrimeVue", "Element Plus", "i18n"],
       featured: true,
-      liveUrl: "https://saaf.neop.co/",
+      liveUrl: "https://saaf.com.sa/",
       githubUrl: null,
       proofNote: null,
       caseStudy: null,
@@ -378,7 +378,7 @@ const rawPortfolio = {
       id: "jeblah",
       title: "Jeblah Website",
       description:
-        "Neop booking commerce—bilingual RTL/LTR storefront with OTP auth and tuned data loading.",
+        "Booking commerce—bilingual RTL/LTR storefront with OTP auth and tuned data loading.",
       highlights: [
         "OTP auth and session-safe flows across booking and checkout",
         "RTL/LTR layouts and i18n without splitting the component tree",
