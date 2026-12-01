@@ -1,16 +1,17 @@
 import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact";
 
-type VercelRequest = {
+type NodeRequest = {
   method?: string;
   body?: ContactPayload | string;
 };
 
-type VercelResponse = {
-  status: (code: number) => VercelResponse;
-  json: (body: unknown) => void;
+type NodeResponse = {
+  statusCode: number;
+  setHeader: (name: string, value: string) => void;
+  end: (body?: string) => void;
 };
 
-function readBody(req: VercelRequest): ContactPayload {
+function readBody(req: NodeRequest): ContactPayload {
   if (!req.body) return {};
   if (typeof req.body === "string") {
     try {
@@ -22,11 +23,19 @@ function readBody(req: VercelRequest): ContactPayload {
   return req.body;
 }
 
-export default async function handler(req: VercelRequest, res: VercelResponse) {
+/** Vercel’s Node runtime does not attach Express helpers (`res.status`, `res.json`). */
+function sendJson(res: NodeResponse, status: number, body: unknown) {
+  res.statusCode = status;
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  res.end(JSON.stringify(body));
+}
+
+export default async function handler(req: NodeRequest, res: NodeResponse) {
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    sendJson(res, 405, { error: "Method not allowed" });
+    return;
   }
 
   const result = await processContactSubmission(readBody(req));
-  return res.status(result.status).json(result.body);
+  sendJson(res, result.status, result.body);
 }
