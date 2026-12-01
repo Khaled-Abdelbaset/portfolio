@@ -1,41 +1,33 @@
 import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact";
 
-type NodeRequest = {
-  method?: string;
-  body?: ContactPayload | string;
-};
-
-type NodeResponse = {
-  statusCode: number;
-  setHeader: (name: string, value: string) => void;
-  end: (body?: string) => void;
-};
-
-function readBody(req: NodeRequest): ContactPayload {
-  if (!req.body) return {};
-  if (typeof req.body === "string") {
-    try {
-      return JSON.parse(req.body) as ContactPayload;
-    } catch {
-      return {};
-    }
-  }
-  return req.body;
-}
-
-/** Vercel’s Node runtime does not attach Express helpers (`res.status`, `res.json`). */
-function sendJson(res: NodeResponse, status: number, body: unknown) {
-  res.statusCode = status;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.end(JSON.stringify(body));
-}
-
-export default async function handler(req: NodeRequest, res: NodeResponse) {
-  if (req.method !== "POST") {
-    sendJson(res, 405, { error: "Method not allowed" });
-    return;
+async function handle(request: Request): Promise<Response> {
+  if (request.method !== "POST") {
+    return Response.json({ error: "Method not allowed" }, { status: 405 });
   }
 
-  const result = await processContactSubmission(readBody(req));
-  sendJson(res, result.status, result.body);
+  let payload: ContactPayload = {};
+  try {
+    payload = (await request.json()) as ContactPayload;
+  } catch {
+    payload = {};
+  }
+
+  try {
+    const result = await processContactSubmission(payload);
+    return Response.json(result.body, { status: result.status });
+  } catch (error) {
+    console.error("Contact handler failed", error);
+    return Response.json({ error: "Failed to send message" }, { status: 500 });
+  }
+}
+
+/** Vercel invokes `/api` files as Web handlers. A Node `(req, res)` handler crashes with FUNCTION_INVOCATION_FAILED. */
+export default {
+  fetch(request: Request): Promise<Response> {
+    return handle(request);
+  },
+};
+
+export function POST(request: Request): Promise<Response> {
+  return handle(request);
 }
