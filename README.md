@@ -3,7 +3,7 @@
 **Live (Netlify):** [khaled-abdelbaset-portfolio.netlify.app](https://khaled-abdelbaset-portfolio.netlify.app/)  
 **Live (Vercel):** [portfolio-tau-bay-23.vercel.app](https://portfolio-tau-bay-23.vercel.app/)
 
-Software engineer portfolio (frontend-focused, backend-aware). One page for experience, projects, skills, and contact; longer **case studies** at `/work/:slug` for selected work.
+Software engineer portfolio (frontend-focused). One page for experience, projects, skills, and contact; longer **case studies** at `/work/:slug` for selected work.
 
 | | |
 |---|---|
