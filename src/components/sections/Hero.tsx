@@ -8,7 +8,7 @@ export function Hero() {
 
   const [firstName, ...rest] = siteMeta.name.split(" ");
   const lastName = rest.join(" ") || siteMeta.name;
-  const cvIsLocal = siteMeta.cvDownloadUrl.startsWith("/");
+  const cvIsLocal = siteMeta.cvDownloadUrl;
 
   return (
     <section
@@ -75,13 +75,10 @@ export function Hero() {
           >
             <a
               href={siteMeta.cvDownloadUrl}
-              {...(cvIsLocal
-                ? { download: true }
-                : { target: "_blank", rel: "noopener noreferrer" })}
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label={
-                cvIsLocal
-                  ? "Download CV (PDF)"
-                  : "Open CV PDF on Google Drive (new tab)"
+                "Download CV"
               }
               className="group inline-flex items-center gap-3 px-8 py-4 surface-card rounded-xl card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >

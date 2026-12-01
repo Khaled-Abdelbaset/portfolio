@@ -14,7 +14,7 @@ const rawPortfolio = {
     location: "Egypt",
     availability: "Available for opportunities",
     logoMonogram: "KA",
-    cvDownloadUrl: "/Khaled_Abdelbaset_Soliman_Resume.pdf",
+    cvDownloadUrl: "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=drive_link",
     liveUrl: "https://portfolio-tau-bay-23.vercel.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
     email: "khaledabdelbaset98@gmail.com",
@@ -328,7 +328,7 @@ const rawPortfolio = {
         "shadcn/ui",
       ],
       featured: true,
-      liveUrl: null,
+      liveUrl: 'https://enterprise-staging.nawahtech.com/login',
       githubUrl: null,
       proofNote:
         "Enterprise innovaDigits delivery - no public live URL. My contribution and product demo can be discussed on request.",
