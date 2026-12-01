@@ -88,7 +88,7 @@ export function Hero() {
                 aria-hidden
               />
               <span className="font-semibold text-lg text-foreground">
-                {cvIsLocal ? "Download CV" : "View CV"}
+                Download CV
               </span>
             </a>
           </div>
