@@ -1,4 +1,4 @@
-import { Download, MapPin, MessageCircle } from "lucide-react";
+import { Download, MapPin } from "lucide-react";
 import { roles, siteMeta, socialLinks } from "@/content/portfolio";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { SocialLinks } from "@/components/shared/SocialLinks";
