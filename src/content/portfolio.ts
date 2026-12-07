@@ -13,6 +13,8 @@ const rawPortfolio = {
       "Strong UI engineering and TypeScript; comfortable collaborating on APIs, server integration, and delivery when the product needs full-stack ownership.",
     location: "Egypt",
     availability: "Available for opportunities",
+    whatsappNumber: "+201554660341",
+    whatsappMessage: "Hello! I came across your portfolio and would love to connect with you.",
     logoMonogram: "KA",
     cvDownloadUrl: "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=drive_link",
     liveUrl: "https://portfolio-tau-bay-23.vercel.app",
@@ -42,13 +44,13 @@ const rawPortfolio = {
       id: "languages",
       icon: "code",
       title: "Languages",
-      skills: ["JavaScript (ES6+)", "Node.js", "TypeScript", "HTML5", "CSS3/SCSS"],
+      skills: ["Node.js", "TypeScript", "Python (FastAPI)", "HTML5", "CSS3/SCSS"],
     },
     {
       id: "frontend",
       icon: "palette",
       title: "Frontend",
-      skills: ["React", "Vue.js", "Nuxt.js", "Angular"],
+      skills: ["React.js", "Next.js", "Vue.js", "Nuxt.js", "Angular"],
     },
     {
       id: "ui-libraries",
@@ -84,15 +86,15 @@ const rawPortfolio = {
       ],
     },
   ],
-  stateManagement: ["Pinia", "TanStack Query", "Vuex", "RxJS", "Redux"],
+  stateManagement: ["Pinia", "TanStack Query", "Zustand", "Redux", "RxJS"],
   experiences: [
     {
       id: "innovadigits",
       company: "innovaDigits",
       companyUrl: "https://www.linkedin.com/company/innovadigits/",
-      role: "Frontend Developer",
+      role: "FullStack Developer",
       location: "Mansoura, Egypt",
-      period: "01/2026 – Present",
+      period: "01/2026 - Present",
       current: true,
       visible: true,
       highlights: [
@@ -107,6 +109,7 @@ const rawPortfolio = {
         "Vue 3.5",
         "TypeScript",
         "Vite 7",
+        "FastAPI",
         "Pinia",
         "TanStack Query",
         "Tailwind 4",
@@ -331,7 +334,7 @@ const rawPortfolio = {
       liveUrl: 'https://enterprise-staging.nawahtech.com/login',
       githubUrl: null,
       proofNote:
-        "Enterprise innovaDigits delivery - no public live URL. My contribution and product demo can be discussed on request.",
+        "Enterprise innovaDigits delivery. My contribution and product demo can be discussed on request.",
       caseStudy: {
         slug: "architecture-compass",
         problem:

@@ -68,6 +68,8 @@ export const siteMetaSchema = z.object({
   title: z.string(),
   tagline: z.string(),
   summary: z.string(),
+  whatsappNumber: z.string(),
+  whatsappMessage: z.string(),
   location: z.string(),
   availability: z.string(),
   logoMonogram: z.string(),
@@ -83,6 +85,7 @@ export const siteMetaSchema = z.object({
 
 export const portfolioSchema = z.object({
   siteMeta: siteMetaSchema,
+
   navItems: z.array(navItemSchema),
   roles: z.array(z.string()),
   skillCategories: z.array(skillCategorySchema),
