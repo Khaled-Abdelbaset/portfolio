@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { siteMeta } from "@/content/portfolio";
 
 const contactIcons = {
   email: Mail,
@@ -188,11 +189,21 @@ export function Contact() {
                   </FormItem>
                 )}
               />
-
-              <Button type="submit" className="w-full" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
+              <div className="grid md:grid-cols-3 gap-6">
+              <Button type="submit" className="col-span-2" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
                 <Send size={18} aria-hidden />
                 {isSubmitting ? "Sending message…" : "Send Message"}
               </Button>
+              <Button variant="outline" type="button" className="col-span-1 cursor-pointer" size="lg">
+                <a href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteMeta.whatsappNumber}`} className="inline-flex items-center gap-2">
+              <svg className="text-primary" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+              </svg>
+              WhatsApp me
+              </a>
+              </Button>
+              </div>
             </div>
           </form>
         </Form>

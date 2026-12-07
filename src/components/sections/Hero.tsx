@@ -1,4 +1,4 @@
-import { Download, MapPin } from "lucide-react";
+import { Download, MapPin, MessageCircle } from "lucide-react";
 import { roles, siteMeta, socialLinks } from "@/content/portfolio";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { SocialLinks } from "@/components/shared/SocialLinks";
@@ -8,7 +8,6 @@ export function Hero() {
 
   const [firstName, ...rest] = siteMeta.name.split(" ");
   const lastName = rest.join(" ") || siteMeta.name;
-  const cvIsLocal = siteMeta.cvDownloadUrl;
 
   return (
     <section
@@ -18,12 +17,22 @@ export function Hero() {
     >
       <div className="content-shell relative z-10">
         <div className="max-w-4xl mx-auto md:mx-0 md:max-w-3xl text-center md:text-left">
-          <div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/25 bg-card mb-8 opacity-0 animate-fade-in"
-            role="status"
-          >
-            <span className="w-2 h-2 bg-primary rounded-full pulse-glow" aria-hidden />
-            <span className="font-mono text-sm text-muted-foreground">{siteMeta.availability}</span>
+          <div className="flex items-center gap-2 mb-8">
+            <div
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/25 bg-card opacity-0 animate-fade-in"
+              role="status"
+            >
+              <span className="w-2 h-2 bg-primary rounded-full pulse-glow" aria-hidden />
+              <span className="font-mono text-sm text-muted-foreground">{siteMeta.availability}</span>
+            </div>
+            <div className="inline-flex items-center gap-2 animate-fade-in">
+              <a href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteMeta.whatsappNumber}`} title="WhatsApp me" className="inline-flex items-center gap-2 p-2 rounded-full border border-primary/25 bg-card hover:bg-primary/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-primary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                </svg>
+              </a>
+            </div>
           </div>
 
           <h1
