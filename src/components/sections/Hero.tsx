@@ -36,7 +36,7 @@ export function Hero() {
           </div>
 
           <h1
-            className="text-5xl md:text-7xl lg:text-[5.25rem] font-extrabold leading-[1.02] mb-6 opacity-0 animate-fade-in font-[family-name:var(--font-display)]"
+            className="text-5xl md:text-7xl lg:text-[5.25rem] font-extrabold leading-[1.02] mb-6 opacity-0 animate-fade-in font-display"
             style={{ animationDelay: "0.1s" }}
           >
             <span className="text-foreground">{firstName}</span>
