@@ -44,7 +44,7 @@ const rawPortfolio = {
       id: "languages",
       icon: "code",
       title: "Languages",
-      skills: ["Node.js", "TypeScript", "Python (FastAPI)", "HTML5", "CSS3/SCSS"],
+      skills: ["Node.js", "Next.js", "TypeScript", "Python (FastAPI)", "HTML5", "CSS3/SCSS"],
     },
     {
       id: "frontend",
