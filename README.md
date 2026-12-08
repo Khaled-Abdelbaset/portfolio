@@ -28,7 +28,7 @@ Copy and project data live in **`src/content/portfolio.ts`** (validated with Zod
 
 ## Run locally
 
-**Node.js 20+**
+**Node.js 22** (see `.nvmrc`; 20.19 is the minimum)
 
 ```sh
 git clone https://github.com/Khaled-Abdelbaset/portfolio.git
@@ -44,7 +44,9 @@ Dev server: **http://localhost:8080** (see `vite.config.ts`).
 | `npm run dev`       | Vite dev server                        |
 | `npm run build`     | Typecheck + production build → `dist/` |
 | `npm run preview`   | Serve `dist/` locally                  |
-| `npm run check`     | `typecheck` + `lint` + `build`         |
+| `npm run check`     | typecheck, format check, lint, tests, build |
+| `npm test`          | Vitest (`tests/`)                      |
+| `npm run format`    | Prettier                               |
 | `npm run lint`      | ESLint                                 |
 | `npm run typecheck` | `tsc -b --noEmit`                      |
 
@@ -97,7 +99,7 @@ Set these under Project → Settings → Environment Variables, then redeploy:
 
 ## CI
 
-[![CI](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml) — lint, typecheck, and build on push (see `.github/workflows/ci.yml`).
+[![CI](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/Khaled-Abdelbaset/portfolio/actions/workflows/ci.yml) — runs `npm run check` on pushes and pull requests (see `.github/workflows/ci.yml`).
 
 ---
 
