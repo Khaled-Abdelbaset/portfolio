@@ -8,8 +8,14 @@ const valid = {
   message: "A message that is long enough.",
 };
 
-const post = (body: string) =>
-  POST(new Request("http://localhost/api/contact", { method: "POST", body }));
+const post = (body: string, headers: Record<string, string> = {}) =>
+  POST(
+    new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body,
+    }),
+  );
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -51,6 +57,33 @@ describe("/api/contact", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    [403, { Origin: "https://evil.example" }, JSON.stringify(valid)],
+    [415, { "Content-Type": "text/plain" }, JSON.stringify(valid)],
+    [413, {}, JSON.stringify({ ...valid, message: "x".repeat(40_000) })],
+  ])("refuses the request with %i before sending", async (status, headers, body) => {
+    expect((await post(body, headers)).status).toBe(status);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("accepts its own origin and a long non-Latin message", async () => {
+    const body = JSON.stringify({ ...valid, message: "م".repeat(5000) });
+    expect((await post(body, { Origin: "http://localhost" })).status).toBe(200);
+  });
+
+  it("keeps the subject and name on one line", async () => {
+    await post(JSON.stringify({ ...valid, name: "Ada\nBcc: x", subject: "Hi\r\nthere" }));
+
+    const sent = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sent.subject).toBe("[Portfolio] Hi there");
+    expect(sent.text).toContain("Name: Ada Bcc: x");
+  });
+
+  it("reports which fields failed", async () => {
+    const response = await post(JSON.stringify({ ...valid, email: "nope" }));
+    expect(await response.json()).toMatchObject({ fields: { email: expect.any(Array) } });
+  });
 
   it("returns 503 when email is not configured", async () => {
     vi.stubEnv("RESEND_API_KEY", "");

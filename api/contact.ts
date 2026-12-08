@@ -1,16 +1,15 @@
 import { processContactSubmission } from "./_lib/contact.js";
+import { readJsonRequest } from "./_lib/request.js";
 
 /** Vercel Web handlers: one named export per HTTP method; other methods get 405 from the platform. */
 export async function POST(request: Request): Promise<Response> {
-  let payload: unknown = {};
-  try {
-    payload = await request.json();
-  } catch {
-    // Unreadable body: fall through so validation answers with 400.
+  const read = await readJsonRequest(request);
+  if (!read.ok) {
+    return Response.json({ error: read.error }, { status: read.status });
   }
 
   try {
-    const result = await processContactSubmission(payload);
+    const result = await processContactSubmission(read.payload);
     return Response.json(result.body, { status: result.status });
   } catch (error) {
     console.error("[contact] handler failed", error);
