@@ -42,9 +42,7 @@ export function getCaseStudyDescription(summary: string, problem: string): strin
 }
 
 export function getPersonJsonLd(): Record<string, unknown> {
-  const sameAs = socialLinks
-    .map((l) => l.href)
-    .filter((href) => href.startsWith("http"));
+  const sameAs = socialLinks.map((l) => l.href).filter((href) => href.startsWith("http"));
 
   const url = getCanonicalUrl() ?? siteMeta.repoUrl;
 

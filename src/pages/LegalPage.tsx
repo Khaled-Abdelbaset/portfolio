@@ -10,7 +10,9 @@ export function LegalPage({ title, children }: LegalPageProps) {
   return (
     <main className="min-h-screen section-pad bg-background">
       <div className="content-shell max-w-[var(--measure)]">
-        <p className="text-sm text-muted-foreground mb-6 font-mono">Draft — review before publishing</p>
+        <p className="text-sm text-muted-foreground mb-6 font-mono">
+          Draft — review before publishing
+        </p>
         <h1 className="text-3xl font-bold mb-8 font-[family-name:var(--font-display)]">{title}</h1>
         <div className="prose prose-neutral dark:prose-invert space-y-4 text-muted-foreground leading-relaxed">
           {children}

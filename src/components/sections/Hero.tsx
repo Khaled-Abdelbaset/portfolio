@@ -23,11 +23,31 @@ export function Hero() {
               role="status"
             >
               <span className="w-2 h-2 bg-primary rounded-full pulse-glow" aria-hidden />
-              <span className="font-mono text-sm text-muted-foreground">{siteMeta.availability}</span>
+              <span className="font-mono text-sm text-muted-foreground">
+                {siteMeta.availability}
+              </span>
             </div>
             <div className="inline-flex items-center gap-2 animate-fade-in">
-              <a href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteMeta.whatsappNumber}`} title="WhatsApp me" className="inline-flex items-center gap-2 p-2 rounded-full border border-primary/25 bg-card hover:bg-primary/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" className="text-primary" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <a
+                href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`WhatsApp ${siteMeta.whatsappNumber}`}
+                title="WhatsApp me"
+                className="inline-flex items-center gap-2 p-2 rounded-full border border-primary/25 bg-card hover:bg-primary/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  className="text-primary"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
                   <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
                 </svg>
@@ -86,9 +106,7 @@ export function Hero() {
               href={siteMeta.cvDownloadUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={
-                "Download CV"
-              }
+              aria-label={"Download CV"}
               className="group inline-flex items-center gap-3 px-8 py-4 surface-card rounded-xl card-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <Download
@@ -96,9 +114,7 @@ export function Hero() {
                 className="text-primary group-hover:scale-105 transition-transform duration-300"
                 aria-hidden
               />
-              <span className="font-semibold text-lg text-foreground">
-                Download CV
-              </span>
+              <span className="font-semibold text-lg text-foreground">Download CV</span>
             </a>
           </div>
 

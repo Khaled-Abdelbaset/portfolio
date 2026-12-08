@@ -7,7 +7,5 @@ type ContainerProps = {
 };
 
 export function Container({ children, className }: ContainerProps) {
-  return (
-    <div className={cn("content-shell", className)}>{children}</div>
-  );
+  return <div className={cn("content-shell", className)}>{children}</div>;
 }

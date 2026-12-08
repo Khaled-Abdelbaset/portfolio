@@ -19,5 +19,8 @@ export async function POST(request: Request): Promise<Response> {
 }
 
 export function GET(): Response {
-  return Response.json({ error: "Method not allowed" }, { status: 405, headers: { Allow: "POST" } });
+  return Response.json(
+    { error: "Method not allowed" },
+    { status: 405, headers: { Allow: "POST" } },
+  );
 }

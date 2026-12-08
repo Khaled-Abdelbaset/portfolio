@@ -76,14 +76,7 @@ const rawPortfolio = {
       id: "ai-data",
       icon: "server",
       title: "AI & Data UI",
-      skills: [
-        "SSE / Vercel AI SDK",
-        "TanStack Query",
-        "AG Grid",
-        "ECharts",
-        "WebSockets",
-        "Zod",
-      ],
+      skills: ["SSE / Vercel AI SDK", "TanStack Query", "AG Grid", "ECharts", "WebSockets", "Zod"],
     },
   ],
   stateManagement: ["Pinia", "TanStack Query", "Zustand", "Redux", "RxJS"],
@@ -331,7 +324,7 @@ const rawPortfolio = {
         "shadcn/ui",
       ],
       featured: true,
-      liveUrl: 'https://enterprise-staging.nawahtech.com/login',
+      liveUrl: "https://enterprise-staging.nawahtech.com/login",
       githubUrl: null,
       proofNote:
         "Enterprise innovaDigits delivery. My contribution and product demo can be discussed on request.",
@@ -544,8 +537,17 @@ const rawPortfolio = {
 
 export const portfolio: Portfolio = portfolioSchema.parse(rawPortfolio);
 
-export const { siteMeta, navItems, roles, skillCategories, stateManagement, experiences, projects, contactInfo, socialLinks } =
-  portfolio;
+export const {
+  siteMeta,
+  navItems,
+  roles,
+  skillCategories,
+  stateManagement,
+  experiences,
+  projects,
+  contactInfo,
+  socialLinks,
+} = portfolio;
 
 export function getProjectByCaseStudySlug(slug: string) {
   return projects.find((p) => p.caseStudy?.slug === slug);

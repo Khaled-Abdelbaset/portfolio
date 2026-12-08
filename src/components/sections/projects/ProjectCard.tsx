@@ -22,12 +22,7 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
     : project.highlights.slice(0, collapsedCount);
 
   return (
-    <article
-      className={cn(
-        "surface-card rounded-2xl card-hover group",
-        compact ? "p-6" : "p-8",
-      )}
-    >
+    <article className={cn("surface-card rounded-2xl card-hover group", compact ? "p-6" : "p-8")}>
       <div className="flex items-start justify-between mb-4">
         <div
           className={cn(
@@ -77,12 +72,19 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
       >
         {project.title}
       </h3>
-      <p className={cn("text-muted-foreground", compact ? "text-sm line-clamp-3 mb-3" : "leading-relaxed mb-3")}>
+      <p
+        className={cn(
+          "text-muted-foreground",
+          compact ? "text-sm line-clamp-3 mb-3" : "leading-relaxed mb-3",
+        )}
+      >
         {project.description}
       </p>
 
       {project.proofNote && (
-        <p className="text-xs text-muted-foreground mb-4 border-l-2 border-primary/40 pl-3">{project.proofNote}</p>
+        <p className="text-xs text-muted-foreground mb-4 border-l-2 border-primary/40 pl-3">
+          {project.proofNote}
+        </p>
       )}
 
       {project.highlights.length > 0 && (
@@ -117,7 +119,9 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
         </div>
       )}
 
-      <div className={cn("flex flex-wrap items-center gap-2", !compact && "mb-4", compact && "mb-3")}>
+      <div
+        className={cn("flex flex-wrap items-center gap-2", !compact && "mb-4", compact && "mb-3")}
+      >
         {project.caseStudy && (
           <Button asChild variant="secondary" size="sm" className="h-8 gap-1.5">
             <Link to={`/work/${project.caseStudy.slug}`}>
@@ -133,7 +137,12 @@ export function ProjectCard({ project, compact = false }: ProjectCardProps) {
 
       <div className="flex flex-wrap gap-2">
         {(compact ? project.tech.slice(0, 4) : project.tech).map((tech) => (
-          <span key={tech} className={compact ? "px-2 py-1 text-xs font-mono text-muted-foreground" : "tech-tag text-xs"}>
+          <span
+            key={tech}
+            className={
+              compact ? "px-2 py-1 text-xs font-mono text-muted-foreground" : "tech-tag text-xs"
+            }
+          >
             {tech}
           </span>
         ))}

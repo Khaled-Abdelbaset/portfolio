@@ -16,7 +16,12 @@ type SocialLinksProps = {
   variant?: "hero" | "compact";
 };
 
-export function SocialLinks({ links, className, iconSize = 24, variant = "hero" }: SocialLinksProps) {
+export function SocialLinks({
+  links,
+  className,
+  iconSize = 24,
+  variant = "hero",
+}: SocialLinksProps) {
   return (
     <div className={cn("flex items-center gap-4", className)}>
       {links.map((link) => {
@@ -27,9 +32,7 @@ export function SocialLinks({ links, className, iconSize = 24, variant = "hero" 
           <a
             key={link.id}
             href={link.href}
-            {...(isExternal
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
+            {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             aria-label={link.label}
             className={cn(
               "group transition-colors",

@@ -7,16 +7,12 @@ import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { HomeSectionLink } from "@/components/shared/HomeSectionLink";
 
-function SectionBlock({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) {
+function SectionBlock({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-10">
-      <h2 className="text-xl font-bold mb-3 font-[family-name:var(--font-display)] text-foreground">{title}</h2>
+      <h2 className="text-xl font-bold mb-3 font-[family-name:var(--font-display)] text-foreground">
+        {title}
+      </h2>
       <div className="text-muted-foreground leading-relaxed space-y-3">{children}</div>
     </section>
   );
@@ -139,7 +135,11 @@ export default function CaseStudy() {
   );
 }
 
-function ProofActions({ project }: { project: NonNullable<ReturnType<typeof getProjectByCaseStudySlug>> }) {
+function ProofActions({
+  project,
+}: {
+  project: NonNullable<ReturnType<typeof getProjectByCaseStudySlug>>;
+}) {
   return (
     <div className="flex flex-wrap gap-3 pt-4 border-t border-border">
       <Button asChild variant="default">

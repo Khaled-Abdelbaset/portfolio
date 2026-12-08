@@ -25,10 +25,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn(
-        "section-pad relative scroll-mt-24",
-        className,
-      )}
+      className={cn("section-pad relative scroll-mt-24", className)}
       aria-labelledby={`${id}-heading`}
     >
       {background}

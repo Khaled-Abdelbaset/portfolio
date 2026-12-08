@@ -4,7 +4,9 @@ const NotFound = () => (
   <main className="min-h-screen flex items-center justify-center section-pad bg-background px-6">
     <div className="surface-card rounded-2xl p-10 max-w-md w-full text-center">
       <p className="font-mono text-primary text-sm mb-3">404</p>
-      <h1 className="text-2xl font-bold mb-3 font-[family-name:var(--font-display)]">Page not found</h1>
+      <h1 className="text-2xl font-bold mb-3 font-[family-name:var(--font-display)]">
+        Page not found
+      </h1>
       <p className="text-muted-foreground mb-8 text-pretty">
         That route doesn&apos;t exist. Head back to the portfolio home.
       </p>

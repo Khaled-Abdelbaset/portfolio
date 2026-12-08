@@ -16,11 +16,7 @@ const Index = () => {
     <>
       <DocumentMeta />
       <SkipLink />
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="min-h-screen bg-background outline-none"
-      >
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background outline-none">
         <Navbar />
         <Hero />
         <Skills />
