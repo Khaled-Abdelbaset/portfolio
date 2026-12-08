@@ -1,7 +1,7 @@
 import { LegalPage } from "./LegalPage";
 
 const Privacy = () => (
-  <LegalPage title="Privacy Policy">
+  <LegalPage title="Privacy Policy" path="/privacy">
     <p>
       This site is a personal portfolio. If you use the contact form, your name, email, and message
       are sent by email so I can reply. I do not sell personal data.

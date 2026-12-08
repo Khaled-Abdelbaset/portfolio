@@ -56,7 +56,7 @@ Dev server: **http://localhost:8080** (see `vite.config.ts`).
 
 React 19, TypeScript, Vite 7, Tailwind CSS 4, React Router 7, React Hook Form + Zod, next-themes, shadcn/ui (Radix).
 
-Not a CMS: content is TypeScript + Zod in `src/content/`. SEO helpers in `src/lib/seo.ts`; home meta via `DocumentMeta`, case study meta via `CaseStudyMeta`. Open Graph image: `public/og-image.svg` (`siteMeta.ogImageUrl`).
+Not a CMS: content is TypeScript + Zod in `src/content/`. SEO helpers in `src/lib/seo.ts`; per-page meta via `PageMeta`. Open Graph image: `public/og-image.svg` (`siteMeta.ogImageUrl`).
 
 ---
 
@@ -67,7 +67,7 @@ src/content/           portfolio.ts + schemas.ts
 src/components/
   layout/              Navbar, Footer
   sections/            Hero, Skills, Experience, Projects, Contact
-  shared/              Section, DocumentMeta, HomeSectionLink, …
+  shared/              Section, PageMeta, HomeSectionLink, …
   ui/                  shadcn primitives
 src/pages/             Index, CaseStudy, Privacy, Terms, NotFound
 src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash

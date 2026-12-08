@@ -4,7 +4,8 @@ import { ArrowLeft } from "lucide-react";
 import { PageLayout } from "@/components/layout/PageLayout";
 import NotFound from "@/pages/NotFound";
 import { getProjectByCaseStudySlug } from "@/content/portfolio";
-import { CaseStudyMeta } from "@/components/shared/CaseStudyMeta";
+import { PageMeta } from "@/components/shared/PageMeta";
+import { getCaseStudyDescription, getCaseStudyPageTitle } from "@/lib/seo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { HomeSectionLink } from "@/components/shared/HomeSectionLink";
@@ -32,7 +33,12 @@ export default function CaseStudy() {
 
   return (
     <>
-      <CaseStudyMeta project={project} />
+      <PageMeta
+        title={getCaseStudyPageTitle(project.title)}
+        description={getCaseStudyDescription(project.description, study.problem)}
+        path={`/work/${study.slug}`}
+        type="article"
+      />
       <PageLayout
         className="section-pad"
         header={
