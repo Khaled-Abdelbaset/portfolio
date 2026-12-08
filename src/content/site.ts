@@ -20,7 +20,7 @@ export const siteMeta = {
   repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
   email,
   phone,
-  ogImageUrl: "/og-image.svg",
+  ogImageUrl: "/og-image.png",
 } satisfies Portfolio["siteMeta"];
 
 export const navItems = [

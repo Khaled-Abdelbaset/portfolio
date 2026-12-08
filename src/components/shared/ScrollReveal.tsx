@@ -11,7 +11,7 @@ type ScrollRevealProps = {
 
 export function ScrollReveal({ children, className, delayMs = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(prefersReducedMotion);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;

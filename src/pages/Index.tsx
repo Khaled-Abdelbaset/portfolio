@@ -6,7 +6,8 @@ import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
 import { PageMeta } from "@/components/shared/PageMeta";
-import { getMetaDescription, getPageTitle, getPersonJsonLd } from "@/lib/seo";
+import { getRouteMeta } from "@/lib/route-meta";
+import { getPersonJsonLd } from "@/lib/seo";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { useScrollHomeHash } from "@/hooks/useScrollHomeHash";
 
@@ -15,7 +16,7 @@ const Index = () => {
 
   return (
     <>
-      <PageMeta title={getPageTitle()} description={getMetaDescription()} path="/" />
+      <PageMeta {...getRouteMeta("/")} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonJsonLd()) }}

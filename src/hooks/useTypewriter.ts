@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 type UseTypewriterOptions = {
   roles: string[];
@@ -14,8 +14,8 @@ export function useTypewriter({
   deleteDelay = 50,
   pauseMs = 2000,
 }: UseTypewriterOptions) {
-  const reducedMotion = prefersReducedMotion();
-  const [displayText, setDisplayText] = useState(() => (reducedMotion ? (roles[0] ?? "") : ""));
+  const reducedMotion = useReducedMotion();
+  const [displayText, setDisplayText] = useState("");
   const [roleIndex, setRoleIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
   const pauseTimerRef = useRef<number | null>(null);
@@ -53,5 +53,5 @@ export function useTypewriter({
     };
   }, [displayText, deleteDelay, isDeleting, pauseMs, reducedMotion, roleIndex, roles, typeDelay]);
 
-  return { displayText, reducedMotion };
+  return { displayText: reducedMotion ? (roles[0] ?? "") : displayText, reducedMotion };
 }
