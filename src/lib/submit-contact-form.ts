@@ -1,6 +1,6 @@
 import type { ContactFormValues } from "@/lib/contact-form-schema";
 
-/** Vercel (`api/contact`) and Netlify (`netlify/functions/contact` + redirect) both use Resend. */
+/** Posts to the Vercel function in `api/contact.ts`, which sends through Resend. */
 export async function submitContactForm(
   values: ContactFormValues,
   honeypot: string,

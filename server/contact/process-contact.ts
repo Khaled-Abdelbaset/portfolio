@@ -18,7 +18,7 @@ function asTrimmed(value: unknown, max: number): string {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/** Server-only (Vercel api + Netlify functions). Never import from `src/`. */
+/** Server-only. Never import from `src/`. */
 export async function processContactSubmission(payload: ContactPayload): Promise<ContactApiResult> {
   if (asTrimmed(payload.botField, 200)) {
     return { status: 200, body: { ok: true } };

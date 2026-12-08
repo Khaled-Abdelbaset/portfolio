@@ -1,20 +1,17 @@
 # Khaled Abdelbaset — Portfolio
 
-**Live (Netlify):** [khaled-abdelbaset-portfolio.netlify.app](https://khaled-abdelbaset-portfolio.netlify.app/)  
-**Live (Vercel):** [portfolio-tau-bay-23.vercel.app](https://portfolio-tau-bay-23.vercel.app/)
+**Live:** [portfolio-tau-bay-23.vercel.app](https://portfolio-tau-bay-23.vercel.app/)
 
 Software engineer portfolio (frontend-focused). One page for experience, projects, skills, and contact; longer **case studies** at `/work/:slug` for selected work.
 
 | | |
 |---|---|
-| **Live (Netlify)** | https://khaled-abdelbaset-portfolio.netlify.app/ |
-| **Live (Vercel)** | https://portfolio-tau-bay-23.vercel.app/ |
 | **Repo** | https://github.com/Khaled-Abdelbaset/portfolio |
 | **CV (PDF)** | On the live site: `/Khaled_Abdelbaset_Soliman_Resume.pdf` (source: `main.cv.tex`; header portfolio link → [Vercel `/#projects`](https://portfolio-tau-bay-23.vercel.app/#projects)) |
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 
-Both hosts serve the same static build from `dist/`. **Canonical URL** in `siteMeta.liveUrl` points at **Vercel** (primary). **Contact form:** both use `POST /api/contact` → [Resend](https://resend.com/) (server logic in `server/contact/`).
+Hosted on **Vercel**; `siteMeta.liveUrl` is the canonical URL. The contact form sends `POST /api/contact` → [Resend](https://resend.com/).
 
 ---
 
@@ -78,33 +75,21 @@ src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
 
 ---
 
-## Deploy (Vercel or Netlify)
+## Deploy (Vercel)
 
-1. **Build command:** `npm run build`
-2. **Output directory:** `dist`
+Build command `npm run build`, output directory `dist` (see `vercel.json`).
 
-### Contact form (same on both hosts)
+### Contact form
 
-Set these on **Vercel** (Project → Settings → Environment Variables) and **Netlify** (Site → Environment variables):
+Set these under Project → Settings → Environment Variables, then redeploy:
 
 | Variable | Purpose |
 | -------- | ------- |
 | `RESEND_API_KEY` | Resend API key — **never** prefix with `VITE_` |
 | `CONTACT_TO_EMAIL` | Inbox for messages |
-| `CONTACT_FROM_EMAIL` | Verified Resend sender (e.g. `Portfolio <hello@yourdomain.com>`) |
+| `CONTACT_FROM_EMAIL` | Verified Resend sender. With the sandbox sender `onboarding@resend.dev`, Resend only delivers to the account owner's address |
 
-**Netlify important:** For each variable above, scope to **Functions** (and **Runtime** if offered). **Uncheck Build** so secrets are not present during `vite build` and are not compared against `dist/` (your public email already appears in the client bundle from `portfolio.ts`).
-
-Do not import `server/contact/` from any file under `src/`.
-
-- **Vercel:** `api/contact.ts` + `vercel.json` SPA rewrites.
-- **Netlify:** `netlify/functions/contact.ts` + redirect `/api/contact` → function (`netlify.toml`).
-
-Shared server logic: `server/contact/process-contact.ts`.
-
-**Local:** `npx vercel dev` or `npx netlify dev` (plain `npm run dev` does not serve `/api/contact`).
-
-Keep **`siteMeta.liveUrl`** in `portfolio.ts` on your primary public URL (Vercel) so canonical + `og:url` stay consistent.
+**Local:** `npx vercel dev` (plain `npm run dev` does not serve `/api/contact`).
 
 ---
 
