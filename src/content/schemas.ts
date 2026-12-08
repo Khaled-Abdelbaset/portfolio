@@ -1,14 +1,15 @@
 import { z } from "zod";
+import { SECTION_IDS } from "@/lib/constants";
 
 export const socialLinkSchema = z.object({
-  id: z.string(),
+  id: z.enum(["linkedin", "github", "email", "phone"]),
   href: z.url().or(z.string().startsWith("mailto:")).or(z.string().startsWith("tel:")),
   label: z.string(),
 });
 
 export const navItemSchema = z.object({
   label: z.string(),
-  href: z.string().startsWith("#"),
+  href: z.templateLiteral(["#", z.enum(SECTION_IDS)]),
 });
 
 export const caseStudyDetailSchema = z.object({
@@ -42,6 +43,7 @@ export const experienceSchema = z.object({
   location: z.string(),
   period: z.string(),
   current: z.boolean(),
+  /** `false` keeps a role in the data but hides it from the page. */
   visible: z.boolean(),
   highlights: z.array(z.string()),
   tech: z.array(z.string()),
@@ -68,7 +70,6 @@ export const siteMetaSchema = z.object({
   title: z.string(),
   tagline: z.string(),
   summary: z.string(),
-  whatsappNumber: z.string(),
   whatsappMessage: z.string(),
   location: z.string(),
   availability: z.string(),
@@ -78,7 +79,6 @@ export const siteMetaSchema = z.object({
   repoUrl: z.url().or(z.literal("")),
   email: z.email(),
   phone: z.string(),
-  seoKeywords: z.string(),
   ogImageUrl: z.url().or(z.literal("")).or(z.string().startsWith("/")),
   skillsSubtitle: z.string(),
 });

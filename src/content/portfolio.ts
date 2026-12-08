@@ -1,5 +1,11 @@
 import { portfolioSchema, type Portfolio } from "./schemas";
 
+const email = "khaledabdelbaset98@gmail.com";
+const phone = "+20 155 466 0341";
+const location = "Egypt";
+const mailtoHref = `mailto:${email}`;
+const telHref = `tel:${phone.replace(/[^0-9+]/g, "")}`;
+
 const rawPortfolio = {
   siteMeta: {
     name: "Khaled Abdelbaset",
@@ -11,18 +17,15 @@ const rawPortfolio = {
       "Software Engineer with 3+ years building web products, focused on frontend with a practical backend background (REST APIs, auth flows, integration, and deployment). I ship customer-facing software in BI, fintech, and operations—partnering with teams from data contracts to polished, real-time interfaces.",
     skillsSubtitle:
       "Strong UI engineering and TypeScript; comfortable collaborating on APIs, server integration, and delivery when the product needs full-stack ownership.",
-    location: "Egypt",
+    location,
     availability: "Available for opportunities",
-    whatsappNumber: "+201554660341",
     whatsappMessage: "Hello! I came across your portfolio and would love to connect with you.",
     logoMonogram: "KA",
     cvDownloadUrl: "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view",
     liveUrl: "https://portfolio-tau-bay-23.vercel.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
-    email: "khaledabdelbaset98@gmail.com",
-    phone: "+20 155 466 0341",
-    seoKeywords:
-      "Software Engineer, Frontend Developer, TypeScript, TanStack Query, BI, fintech, modular architecture, portfolio",
+    email,
+    phone,
     ogImageUrl: "/og-image.svg",
   },
   navItems: [
@@ -489,27 +492,9 @@ const rawPortfolio = {
     },
   ],
   contactInfo: [
-    {
-      id: "email",
-      type: "email",
-      label: "Email",
-      value: "khaledabdelbaset98@gmail.com",
-      href: "mailto:khaledabdelbaset98@gmail.com",
-    },
-    {
-      id: "phone",
-      type: "phone",
-      label: "Phone",
-      value: "+20 155 466 0341",
-      href: "tel:+201554660341",
-    },
-    {
-      id: "location",
-      type: "location",
-      label: "Location",
-      value: "Egypt",
-      href: null,
-    },
+    { id: "email", type: "email", label: "Email", value: email, href: mailtoHref },
+    { id: "phone", type: "phone", label: "Phone", value: phone, href: telHref },
+    { id: "location", type: "location", label: "Location", value: location, href: null },
   ],
   socialLinks: [
     {
@@ -524,12 +509,12 @@ const rawPortfolio = {
     },
     {
       id: "email",
-      href: "mailto:khaledabdelbaset98@gmail.com",
+      href: mailtoHref,
       label: "Email",
     },
     {
       id: "phone",
-      href: "tel:+201554660341",
+      href: telHref,
       label: "Phone",
     },
   ],
