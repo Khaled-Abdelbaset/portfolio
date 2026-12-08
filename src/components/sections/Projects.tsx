@@ -9,7 +9,6 @@ export function Projects() {
 
   return (
     <Section id="projects" className="section-band">
-
       <SectionHeader
         id="projects"
         title={

@@ -307,7 +307,7 @@
   }
 
   .section-band {
-  background: hsl(var(--band));
+    background: hsl(var(--band));
   }
 
   .surface-card {
@@ -333,22 +333,14 @@
 
   .skill-category-card {
     @apply rounded-3xl border-border/55 h-full flex flex-col;
-    background: linear-gradient(
-      160deg,
-      hsl(var(--card)) 0%,
-      hsl(var(--muted) / 0.22) 100%
-    );
+    background: linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--muted) / 0.22) 100%);
     box-shadow:
       0 1px 2px hsl(var(--foreground) / 0.04),
       0 8px 24px hsl(var(--foreground) / 0.05);
   }
 
   .dark .skill-category-card {
-    background: linear-gradient(
-      160deg,
-      hsl(var(--card)) 0%,
-      hsl(var(--muted) / 0.35) 100%
-    );
+    background: linear-gradient(160deg, hsl(var(--card)) 0%, hsl(var(--muted) / 0.35) 100%);
     box-shadow:
       0 1px 0 hsl(var(--foreground) / 0.06),
       0 12px 32px hsl(0 0% 0% / 0.28);
@@ -364,11 +356,7 @@
 
   .skill-state-panel {
     @apply rounded-3xl border-border/55;
-    background: linear-gradient(
-      180deg,
-      hsl(var(--card)) 0%,
-      hsl(var(--band)) 100%
-    );
+    background: linear-gradient(180deg, hsl(var(--card)) 0%, hsl(var(--band)) 100%);
   }
 
   .section-title {

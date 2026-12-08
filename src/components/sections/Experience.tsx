@@ -8,7 +8,6 @@ export function Experience() {
 
   return (
     <Section id="experience">
-
       <SectionHeader
         id="experience"
         title={
@@ -34,11 +33,7 @@ export function Experience() {
           >
             <div className="absolute left-4 md:left-1/2 w-4 h-4 -translate-x-1/2 rounded-full bg-primary z-10 pulse-glow" />
 
-            <div
-              className={`ml-8 md:ml-0 md:w-1/2 ${
-                index % 2 === 0 ? "md:pr-12" : "md:pl-12"
-              }`}
-            >
+            <div className={`ml-8 md:ml-0 md:w-1/2 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"}`}>
               <article className="surface-card rounded-2xl p-6 card-hover">
                 <div className="flex items-start justify-between mb-4">
                   <div>
@@ -81,7 +76,10 @@ export function Experience() {
 
                 <ul className="space-y-2 mb-4">
                   {exp.highlights.map((highlight) => (
-                    <li key={highlight} className="text-sm text-muted-foreground flex items-start gap-2">
+                    <li
+                      key={highlight}
+                      className="text-sm text-muted-foreground flex items-start gap-2"
+                    >
                       <span className="text-primary mt-1.5" aria-hidden>
                         ▹
                       </span>

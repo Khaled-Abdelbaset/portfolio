@@ -29,9 +29,7 @@ export function ThemeToggle() {
       size="icon"
       className="h-9 w-9"
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      onClick={() =>
-        withThemeTransition(() => setTheme(isDark ? "light" : "dark"))
-      }
+      onClick={() => withThemeTransition(() => setTheme(isDark ? "light" : "dark"))}
     >
       {isDark ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
     </Button>

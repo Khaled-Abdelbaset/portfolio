@@ -1,0 +1,10 @@
+dist
+node_modules
+package-lock.json
+*.md
+docs/cv
+.vercel
+.agents
+.codex
+.impeccable
+skills-lock.json

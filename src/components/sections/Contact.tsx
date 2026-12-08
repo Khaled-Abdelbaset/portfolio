@@ -91,7 +91,10 @@ export function Contact() {
                   <div>
                     <p className="text-sm text-muted-foreground">{info.label}</p>
                     {info.href ? (
-                      <a href={info.href} className="font-medium hover:text-primary transition-colors">
+                      <a
+                        href={info.href}
+                        className="font-medium hover:text-primary transition-colors"
+                      >
                         {info.value}
                       </a>
                     ) : (
@@ -105,7 +108,10 @@ export function Contact() {
 
           <div className="surface-card rounded-xl p-6">
             <h3 className="font-semibold mb-4">Follow Me</h3>
-            <SocialLinks links={socialLinks.filter((l) => l.label === "LinkedIn" || l.label === "GitHub")} variant="compact" />
+            <SocialLinks
+              links={socialLinks.filter((l) => l.label === "LinkedIn" || l.label === "GitHub")}
+              variant="compact"
+            />
           </div>
         </div>
 
@@ -121,7 +127,8 @@ export function Contact() {
           >
             <p className="hidden" aria-hidden tabIndex={-1}>
               <label>
-                Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
+                Don&apos;t fill this out:{" "}
+                <input name="bot-field" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
 
@@ -183,26 +190,59 @@ export function Contact() {
                   <FormItem>
                     <FormLabel>Message</FormLabel>
                     <FormControl>
-                      <Textarea rows={5} placeholder="Your message..." className="resize-none" {...field} />
+                      <Textarea
+                        rows={5}
+                        placeholder="Your message..."
+                        className="resize-none"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
               <div className="grid md:grid-cols-3 gap-6">
-              <Button type="submit" className="col-span-2" size="lg" disabled={isSubmitting} aria-disabled={isSubmitting}>
-                <Send size={18} aria-hidden />
-                {isSubmitting ? "Sending message…" : "Send Message"}
-              </Button>
-              <Button variant="outline" type="button" className="col-span-1 cursor-pointer" size="lg">
-                <a href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${siteMeta.whatsappNumber}`} className="inline-flex items-center gap-2">
-              <svg className="text-primary" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
-                <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
-              </svg>
-              WhatsApp me
-              </a>
-              </Button>
+                <Button
+                  type="submit"
+                  className="col-span-2"
+                  size="lg"
+                  disabled={isSubmitting}
+                  aria-disabled={isSubmitting}
+                >
+                  <Send size={18} aria-hidden />
+                  {isSubmitting ? "Sending message…" : "Send Message"}
+                </Button>
+                <Button
+                  variant="outline"
+                  type="button"
+                  className="col-span-1 cursor-pointer"
+                  size="lg"
+                >
+                  <a
+                    href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`WhatsApp ${siteMeta.whatsappNumber}`}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <svg
+                      className="text-primary"
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="24"
+                      height="24"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+                      <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+                    </svg>
+                    WhatsApp me
+                  </a>
+                </Button>
               </div>
             </div>
           </form>

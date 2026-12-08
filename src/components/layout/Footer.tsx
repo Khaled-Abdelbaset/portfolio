@@ -26,11 +26,7 @@ export function Footer() {
     <footer className="py-8 border-t border-border/50" role="contentinfo">
       <div className="content-shell">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-          <a
-            href="#home"
-            className="text-xl font-bold font-mono"
-            onClick={onNav("#home")}
-          >
+          <a href="#home" className="text-xl font-bold font-mono" onClick={onNav("#home")}>
             <span className="text-primary">{"<"}</span>
             <span className="text-foreground">{siteMeta.logoMonogram}</span>
             <span className="text-primary">{"/>"}</span>
@@ -41,7 +37,10 @@ export function Footer() {
             <Heart className="text-primary inline" size={14} fill="currentColor" aria-hidden />
           </p>
 
-          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground" aria-label="Footer">
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground"
+            aria-label="Footer"
+          >
             {sectionLinks.map((link) => (
               <a
                 key={link.href}
@@ -53,7 +52,11 @@ export function Footer() {
               </a>
             ))}
             {legalLinks.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-primary transition-colors duration-300">
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-primary transition-colors duration-300"
+              >
                 {link.label}
               </a>
             ))}
