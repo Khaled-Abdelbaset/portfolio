@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { prefersReducedMotion } from "@/lib/motion";
 
 type ScrollRevealProps = {
   children: ReactNode;
@@ -8,20 +9,13 @@ type ScrollRevealProps = {
   delayMs?: number;
 };
 
-function getInitialVisible(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  );
-}
-
 export function ScrollReveal({ children, className, delayMs = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(getInitialVisible);
+  const [visible, setVisible] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || getInitialVisible()) return;
+    if (!el || prefersReducedMotion()) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {

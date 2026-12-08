@@ -1,10 +1,8 @@
+import { prefersReducedMotion } from "@/lib/motion";
+
 const FADE_MS = 550;
 
 let transitionLock = false;
-
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 function readPageBackground(): string {
   const raw = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();

@@ -1,8 +1,6 @@
-const DEFAULT_OFFSET = 88;
+import { prefersReducedMotion } from "@/lib/motion";
 
-function prefersReducedMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
+const DEFAULT_OFFSET = 88;
 
 export function scrollToSection(selector: string, offset = DEFAULT_OFFSET): void {
   const el = document.querySelector(selector);
