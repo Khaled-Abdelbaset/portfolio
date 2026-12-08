@@ -1,4 +1,4 @@
-import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact";
+import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact.js";
 
 async function handle(request: Request): Promise<Response> {
   if (request.method !== "POST") {
