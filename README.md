@@ -22,7 +22,7 @@ Hosted on **Vercel**; `siteMeta.liveUrl` is the canonical URL. The contact form 
 - **Legal** — `/privacy`, `/terms`
 - **Theme** — light/dark (Warm Workshop palette; see `DESIGN.md`)
 
-Copy and project data live in **`src/content/portfolio.ts`** (validated with Zod). Change the site without hunting through components.
+Copy and project data live in **`src/content/`** (validated with Zod). Change the site without hunting through components.
 
 ---
 
@@ -63,7 +63,7 @@ Not a CMS: content is TypeScript + Zod in `src/content/`. SEO helpers in `src/li
 ## Repo layout (short)
 
 ```
-src/content/           portfolio.ts + schemas.ts
+src/content/           site, skills, experience, projects, links; portfolio.ts validates them
 src/components/
   layout/              Navbar, Footer
   sections/            Hero, Skills, Experience, Projects, Contact

@@ -2,7 +2,7 @@ import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import type { SocialLink } from "@/content/schemas";
 import { cn } from "@/lib/utils";
 
-const iconById: Record<string, typeof Github> = {
+const iconById: Record<SocialLink["id"], typeof Github> = {
   linkedin: Linkedin,
   github: Github,
   email: Mail,
@@ -25,7 +25,7 @@ export function SocialLinks({
   return (
     <div className={cn("flex items-center gap-4", className)}>
       {links.map((link) => {
-        const Icon = iconById[link.id] ?? Mail;
+        const Icon = iconById[link.id];
         const isExternal = link.href.startsWith("http");
 
         return (

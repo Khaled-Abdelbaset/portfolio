@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { contactFormSchema } from "../../shared/contact-schema.js";
 
 export type ContactApiResult = {
@@ -28,7 +29,7 @@ export async function processContactSubmission(payload: unknown): Promise<Contac
       status: 400,
       body: {
         error: `${issue.path.join(".") || "body"}: ${issue.message}`,
-        fields: parsed.error.flatten().fieldErrors,
+        fields: z.flattenError(parsed.error).fieldErrors,
       },
     };
   }

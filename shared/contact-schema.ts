@@ -3,7 +3,10 @@ import { z } from "zod";
 /** Single source of truth for the contact form, used by the browser and by `api/contact`. */
 export const contactFormSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(120, "Name is too long"),
-  email: z.string().trim().email("Enter a valid email address").max(254, "Email is too long"),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email("Enter a valid email address").max(254, "Email is too long")),
   subject: z
     .string()
     .trim()

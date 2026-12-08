@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { navItems, projects } from "@/content/portfolio";
+import { navItems, projects, socialLinks } from "@/content/portfolio";
 import { SECTION_IDS } from "@/lib/constants";
 import { getCaseStudyPageTitle, getPageTitle, getPersonJsonLd } from "@/lib/seo";
 
@@ -20,5 +20,12 @@ describe("seo helpers", () => {
     expect(getPageTitle()).toContain("|");
     expect(getCaseStudyPageTitle("Demo")).toMatch(/^Demo \| /);
     expect(getPersonJsonLd()).toMatchObject({ "@type": "Person" });
+  });
+});
+
+describe("contact details", () => {
+  it("builds a dialable phone link from the display number", () => {
+    const phone = socialLinks.find((link) => link.id === "phone");
+    expect(phone?.href).toMatch(/^tel:\+[0-9]{8,15}$/);
   });
 });

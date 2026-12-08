@@ -1,14 +1,15 @@
 import { z } from "zod";
+import { SECTION_IDS } from "@/lib/constants";
 
 export const socialLinkSchema = z.object({
-  id: z.string(),
-  href: z.string().url().or(z.string().startsWith("mailto:")).or(z.string().startsWith("tel:")),
+  id: z.enum(["linkedin", "github", "email", "phone"]),
+  href: z.url().or(z.string().startsWith("mailto:")).or(z.string().startsWith("tel:")),
   label: z.string(),
 });
 
 export const navItemSchema = z.object({
   label: z.string(),
-  href: z.string().startsWith("#"),
+  href: z.templateLiteral(["#", z.enum(SECTION_IDS)]),
 });
 
 export const caseStudyDetailSchema = z.object({
@@ -28,8 +29,8 @@ export const projectSchema = z.object({
   highlights: z.array(z.string()),
   tech: z.array(z.string()),
   featured: z.boolean(),
-  liveUrl: z.string().url().nullable(),
-  githubUrl: z.string().url().nullable(),
+  liveUrl: z.url().nullable(),
+  githubUrl: z.url().nullable(),
   proofNote: z.string().nullable(),
   caseStudy: caseStudyDetailSchema.nullable(),
 });
@@ -37,11 +38,12 @@ export const projectSchema = z.object({
 export const experienceSchema = z.object({
   id: z.string(),
   company: z.string(),
-  companyUrl: z.string().url().nullable(),
+  companyUrl: z.url().nullable(),
   role: z.string(),
   location: z.string(),
   period: z.string(),
   current: z.boolean(),
+  /** `false` keeps a role in the data but hides it from the page. */
   visible: z.boolean(),
   highlights: z.array(z.string()),
   tech: z.array(z.string()),
@@ -68,18 +70,16 @@ export const siteMetaSchema = z.object({
   title: z.string(),
   tagline: z.string(),
   summary: z.string(),
-  whatsappNumber: z.string(),
   whatsappMessage: z.string(),
   location: z.string(),
   availability: z.string(),
   logoMonogram: z.string(),
-  cvDownloadUrl: z.string().url().startsWith("https://drive.google.com/"),
-  liveUrl: z.string().url().or(z.literal("")),
-  repoUrl: z.string().url().or(z.literal("")),
-  email: z.string().email(),
+  cvDownloadUrl: z.url().startsWith("https://drive.google.com/"),
+  liveUrl: z.url().or(z.literal("")),
+  repoUrl: z.url().or(z.literal("")),
+  email: z.email(),
   phone: z.string(),
-  seoKeywords: z.string(),
-  ogImageUrl: z.string().url().or(z.literal("")).or(z.string().startsWith("/")),
+  ogImageUrl: z.url().or(z.literal("")).or(z.string().startsWith("/")),
   skillsSubtitle: z.string(),
 });
 
