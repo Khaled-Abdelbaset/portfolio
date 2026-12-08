@@ -1,5 +1,4 @@
 import { ThemeProvider } from "next-themes";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
@@ -13,7 +12,6 @@ import CaseStudy from "./pages/CaseStudy";
  */
 const App = () => (
   <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
-    <TooltipProvider>
       <Toaster />
       <BrowserRouter>
         <Routes>
@@ -24,7 +22,6 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
-    </TooltipProvider>
   </ThemeProvider>
 );
 
