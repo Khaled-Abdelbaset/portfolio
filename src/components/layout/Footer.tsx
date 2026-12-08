@@ -23,7 +23,11 @@ export function Footer() {
             <span className="text-primary">{"/>"}</span>
           </HomeSectionLink>
 
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
+          <p
+            className="text-sm text-muted-foreground flex items-center gap-1"
+            // The year is baked in at build time and may be newer in the browser.
+            suppressHydrationWarning
+          >
             © {currentYear} {siteMeta.name}. Built with
             <Heart className="text-primary inline" size={14} fill="currentColor" aria-hidden />
           </p>
