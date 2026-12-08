@@ -28,7 +28,7 @@ Software engineer focused on frontend; backend integration and shipping experien
 - All marketing copy lives in `src/content/portfolio.ts` (Zod-validated).
 - Visual system in `DESIGN.md` and `src/index.css` (Warm Workshop world).
 - CV hosted on Google Drive; theme toggle with optional crossfade.
-- Contact form uses Netlify-style POST; honeypot field present.
+- Contact form posts to a Vercel function (`api/contact.ts`); honeypot field present.
 
 ## Accessibility
 

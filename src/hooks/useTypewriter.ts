@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/motion";
 
 type UseTypewriterOptions = {
   roles: string[];
@@ -6,10 +7,6 @@ type UseTypewriterOptions = {
   deleteDelay?: number;
   pauseMs?: number;
 };
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 export function useTypewriter({
   roles,
