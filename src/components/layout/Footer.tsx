@@ -1,13 +1,9 @@
-import type { MouseEvent } from "react";
 import { Heart } from "lucide-react";
-import { siteMeta } from "@/content/portfolio";
-import { scrollToSection } from "@/lib/scroll-to-section";
+import { Link } from "react-router-dom";
+import { HomeSectionLink } from "@/components/shared/HomeSectionLink";
+import { navItems, siteMeta } from "@/content/portfolio";
 
-const sectionLinks = [
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-] as const;
+const sectionLinks = navItems.filter((item) => item.href !== "#home" && item.href !== "#contact");
 
 const legalLinks = [
   { label: "Privacy", href: "/privacy" },
@@ -17,20 +13,15 @@ const legalLinks = [
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const onNav = (href: string) => (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    scrollToSection(href);
-  };
-
   return (
     <footer className="py-8 border-t border-border/50" role="contentinfo">
       <div className="content-shell">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
-          <a href="#home" className="text-xl font-bold font-mono" onClick={onNav("#home")}>
+          <HomeSectionLink section="#home" className="text-xl font-bold font-mono">
             <span className="text-primary">{"<"}</span>
             <span className="text-foreground">{siteMeta.logoMonogram}</span>
             <span className="text-primary">{"/>"}</span>
-          </a>
+          </HomeSectionLink>
 
           <p className="text-sm text-muted-foreground flex items-center gap-1">
             © {currentYear} {siteMeta.name}. Built with
@@ -42,23 +33,22 @@ export function Footer() {
             aria-label="Footer"
           >
             {sectionLinks.map((link) => (
-              <a
+              <HomeSectionLink
                 key={link.href}
-                href={link.href}
+                section={link.href}
                 className="hover:text-primary transition-colors duration-300"
-                onClick={onNav(link.href)}
               >
                 {link.label}
-              </a>
+              </HomeSectionLink>
             ))}
             {legalLinks.map((link) => (
-              <a
+              <Link
                 key={link.href}
-                href={link.href}
+                to={link.href}
                 className="hover:text-primary transition-colors duration-300"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

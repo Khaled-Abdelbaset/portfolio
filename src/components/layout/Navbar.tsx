@@ -1,25 +1,20 @@
 import { Menu, X } from "lucide-react";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { navItems, siteMeta } from "@/content/portfolio";
-import { SECTION_IDS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
-import { scrollToSection } from "@/lib/scroll-to-section";
+import { HomeSectionLink } from "@/components/shared/HomeSectionLink";
 
-const sectionIds = [
-  SECTION_IDS.home,
-  SECTION_IDS.skills,
-  SECTION_IDS.experience,
-  SECTION_IDS.projects,
-  SECTION_IDS.contact,
-];
+const sectionIds = navItems.map((item) => item.href.slice(1));
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const menuId = useId();
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const activeSection = useScrollSpy(sectionIds);
 
   useEffect(() => {
@@ -32,19 +27,26 @@ export function Navbar() {
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMobileMenuOpen(false);
+      if (e.key !== "Escape") return;
+      setIsMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) setIsMobileMenuOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+    };
   }, [isMobileMenuOpen]);
 
-  const handleNavClick = useCallback((href: string) => {
-    setIsMobileMenuOpen(false);
-    scrollToSection(href);
-  }, []);
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
     <nav
+      ref={navRef}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         "bg-background/92 backdrop-blur-sm border-b border-border/50",
@@ -54,32 +56,26 @@ export function Navbar() {
     >
       <div className="content-shell">
         <div className="flex items-center justify-between gap-4">
-          <a
-            href="#home"
+          <HomeSectionLink
+            section="#home"
             className="text-2xl font-bold font-mono rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             aria-label={`${siteMeta.name}, home`}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick("#home");
-            }}
+            onClick={closeMenu}
           >
             <span className="text-primary">{"<"}</span>
             <span className="text-foreground">{siteMeta.logoMonogram}</span>
             <span className="text-primary">{"/>"}</span>
-          </a>
+          </HomeSectionLink>
 
           <div className="hidden md:flex items-center gap-6">
             {navItems.map((item) => {
               const id = item.href.slice(1);
               const isActive = activeSection === id;
               return (
-                <a
+                <HomeSectionLink
                   key={item.href}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
+                  section={item.href}
+                  onClick={closeMenu}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "link-underline font-medium transition-colors rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -87,7 +83,7 @@ export function Navbar() {
                   )}
                 >
                   {item.label}
-                </a>
+                </HomeSectionLink>
               );
             })}
           </div>
@@ -95,21 +91,16 @@ export function Navbar() {
           <div className="hidden md:flex items-center gap-2">
             <ThemeToggle />
             <Button asChild>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
-              >
+              <HomeSectionLink section="#contact" onClick={closeMenu}>
                 Let&apos;s Talk
-              </a>
+              </HomeSectionLink>
             </Button>
           </div>
 
           <div className="flex md:hidden items-center gap-1">
             <ThemeToggle />
             <button
+              ref={menuButtonRef}
               type="button"
               className="p-2 text-foreground"
               aria-expanded={isMobileMenuOpen}
@@ -135,28 +126,19 @@ export function Navbar() {
         >
           <div className="py-4 px-6 flex flex-col gap-4">
             {navItems.map((item) => (
-              <a
+              <HomeSectionLink
                 key={item.href}
-                href={item.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.href);
-                }}
+                section={item.href}
+                onClick={closeMenu}
                 className="text-muted-foreground hover:text-primary transition-colors py-2"
               >
                 {item.label}
-              </a>
+              </HomeSectionLink>
             ))}
             <Button asChild className="w-full">
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick("#contact");
-                }}
-              >
+              <HomeSectionLink section="#contact" onClick={closeMenu}>
                 Let&apos;s Talk
-              </a>
+              </HomeSectionLink>
             </Button>
           </div>
         </div>
