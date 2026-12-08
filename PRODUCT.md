@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite 7, React 19, TypeScript, Tailwind CSS 4, React Router, React Hook Form + Zod, next-themes. Content in `src/content/`. Deploy target: static build (Netlify-compatible contact form).
+Vite 7, React 19, TypeScript, Tailwind CSS 4, React Router, React Hook Form + Zod, next-themes. Content in `src/content/`. Deploy target: prerendered static build on Vercel with one serverless function.
 
 ## Users
 
@@ -25,7 +25,7 @@ Software engineer focused on frontend; backend integration and shipping experien
 
 ## Constraints
 
-- All marketing copy lives in `src/content/portfolio.ts` (Zod-validated).
+- All marketing copy lives in `src/content/` (Zod-validated).
 - Visual system in `DESIGN.md` and `src/index.css` (Warm Workshop world).
 - CV hosted on Google Drive; theme toggle with optional crossfade.
 - Contact form posts to a Vercel function (`api/contact.ts`); honeypot field present.
@@ -37,4 +37,3 @@ Target WCAG AA for contrast and keyboard navigation; `prefers-reduced-motion` ho
 ## Open decisions
 
 - Error tracking (Sentry) not configured.
-- OG image URL empty in site meta until a 1200×630 asset is provided.
