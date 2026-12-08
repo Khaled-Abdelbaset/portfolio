@@ -6,17 +6,10 @@ import {
   upsertMetaByName,
   upsertMetaByProperty,
 } from "@/lib/seo";
-
-type PageMetaProps = {
-  title: string;
-  description: string;
-  path: string;
-  type?: "website" | "article";
-  noIndex?: boolean;
-};
+import type { RouteMeta } from "@/lib/route-meta";
 
 /** Sets every per-page tag, so nothing is left over from the previous route. */
-export function PageMeta({ title, description, path, type = "website", noIndex }: PageMetaProps) {
+export function PageMeta({ title, description, path, type = "website", noIndex }: RouteMeta) {
   useEffect(() => {
     const url = getPageUrl(path);
     const image = getOgImageUrl();
@@ -33,10 +26,8 @@ export function PageMeta({ title, description, path, type = "website", noIndex }
     upsertMetaByProperty("og:description", description);
     upsertMetaByProperty("og:url", url);
     upsertLinkRel("canonical", url);
-    if (image) {
-      upsertMetaByProperty("og:image", image);
-      upsertMetaByName("twitter:image", image);
-    }
+    upsertMetaByProperty("og:image", image);
+    upsertMetaByName("twitter:image", image);
   }, [title, description, path, type, noIndex]);
 
   return null;

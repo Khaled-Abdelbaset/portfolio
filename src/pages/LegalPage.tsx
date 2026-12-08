@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { PageMeta } from "@/components/shared/PageMeta";
-import { siteMeta } from "@/content/portfolio";
+import { getRouteMeta } from "@/lib/route-meta";
 import { PageLayout } from "@/components/layout/PageLayout";
 
 type LegalPageProps = {
@@ -13,11 +13,7 @@ type LegalPageProps = {
 export function LegalPage({ title, path, children }: LegalPageProps) {
   return (
     <PageLayout className="min-h-screen section-pad">
-      <PageMeta
-        title={`${title} | ${siteMeta.name}`}
-        description={`${title} for ${siteMeta.name}'s portfolio.`}
-        path={path}
-      />
+      <PageMeta {...getRouteMeta(path)} />
       <div className="content-shell max-w-[var(--measure)]">
         <h1 className="text-3xl font-bold mb-8 font-[family-name:var(--font-display)]">{title}</h1>
         <div className="space-y-4 text-muted-foreground leading-relaxed">{children}</div>

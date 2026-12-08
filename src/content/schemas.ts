@@ -75,11 +75,11 @@ export const siteMetaSchema = z.object({
   availability: z.string(),
   logoMonogram: z.string(),
   cvDownloadUrl: z.url().startsWith("https://drive.google.com/"),
-  liveUrl: z.url().or(z.literal("")),
+  liveUrl: z.url(),
   repoUrl: z.url().or(z.literal("")),
   email: z.email(),
   phone: z.string(),
-  ogImageUrl: z.url().or(z.literal("")).or(z.string().startsWith("/")),
+  ogImageUrl: z.string().startsWith("/"),
   skillsSubtitle: z.string(),
 });
 

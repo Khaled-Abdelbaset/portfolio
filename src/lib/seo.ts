@@ -1,4 +1,5 @@
 import { siteMeta, socialLinks } from "@/content/portfolio";
+import type { Project } from "@/content/schemas";
 
 export function getPageTitle(): string {
   return `${siteMeta.name} | ${siteMeta.title}`;
@@ -8,33 +9,13 @@ export function getMetaDescription(): string {
   return `${siteMeta.tagline}. ${siteMeta.summary}`;
 }
 
-export function getCanonicalUrl(): string | null {
-  return siteMeta.liveUrl.trim() ? siteMeta.liveUrl : null;
-}
-
+/** Absolute URL on the canonical host, identical at build time and in the browser. */
 export function getPageUrl(path: string): string {
-  const base = getCanonicalUrl() ?? window.location.origin;
-  return new URL(path, base).href;
+  return new URL(path, siteMeta.liveUrl).href;
 }
 
-export function getOgImageUrl(): string | null {
-  const raw = siteMeta.ogImageUrl.trim();
-  if (!raw) return null;
-  if (raw.startsWith("/")) {
-    if (typeof window !== "undefined") {
-      return `${window.location.origin}${raw}`;
-    }
-    const site = siteMeta.liveUrl.trim();
-    if (site) {
-      try {
-        return new URL(raw, site).href;
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  }
-  return raw;
+export function getOgImageUrl(): string {
+  return getPageUrl(siteMeta.ogImageUrl);
 }
 
 export function getCaseStudyPageTitle(projectTitle: string): string {
@@ -51,7 +32,7 @@ export function getCaseStudyDescription(summary: string, problem: string): strin
 export function getPersonJsonLd(): Record<string, unknown> {
   const sameAs = socialLinks.map((l) => l.href).filter((href) => href.startsWith("http"));
 
-  const url = getCanonicalUrl() ?? siteMeta.repoUrl;
+  const url = getPageUrl("/");
 
   return {
     "@context": "https://schema.org",
@@ -67,6 +48,18 @@ export function getPersonJsonLd(): Record<string, unknown> {
       addressLocality: siteMeta.location,
     },
     sameAs,
+  };
+}
+
+export function getCaseStudyJsonLd(project: Project): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description,
+    url: getPageUrl(`/work/${project.caseStudy?.slug}`),
+    author: { "@type": "Person", name: siteMeta.fullName, url: getPageUrl("/") },
+    keywords: project.tech.join(", "),
   };
 }
 

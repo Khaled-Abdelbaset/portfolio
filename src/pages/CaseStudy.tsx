@@ -5,7 +5,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import NotFound from "@/pages/NotFound";
 import { getProjectByCaseStudySlug } from "@/content/portfolio";
 import { PageMeta } from "@/components/shared/PageMeta";
-import { getCaseStudyDescription, getCaseStudyPageTitle } from "@/lib/seo";
+import { getRouteMeta } from "@/lib/route-meta";
+import { getCaseStudyJsonLd } from "@/lib/seo";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { HomeSectionLink } from "@/components/shared/HomeSectionLink";
@@ -33,11 +34,10 @@ export default function CaseStudy() {
 
   return (
     <>
-      <PageMeta
-        title={getCaseStudyPageTitle(project.title)}
-        description={getCaseStudyDescription(project.description, study.problem)}
-        path={`/work/${study.slug}`}
-        type="article"
+      <PageMeta {...getRouteMeta(`/work/${study.slug}`)} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getCaseStudyJsonLd(project)) }}
       />
       <PageLayout
         className="section-pad"
