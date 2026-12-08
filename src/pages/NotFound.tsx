@@ -1,7 +1,8 @@
 import { Link } from "react-router-dom";
+import { PageLayout } from "@/components/layout/PageLayout";
 
 const NotFound = () => (
-  <main className="min-h-screen flex items-center justify-center section-pad bg-background px-6">
+  <PageLayout className="min-h-screen flex items-center justify-center section-pad px-6">
     <div className="surface-card rounded-2xl p-10 max-w-md w-full text-center">
       <p className="font-mono text-primary text-sm mb-3">404</p>
       <h1 className="text-2xl font-bold mb-3 font-[family-name:var(--font-display)]">
@@ -17,7 +18,7 @@ const NotFound = () => (
         Return home
       </Link>
     </div>
-  </main>
+  </PageLayout>
 );
 
 export default NotFound;

@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
+import { PageLayout } from "@/components/layout/PageLayout";
+import NotFound from "@/pages/NotFound";
 import { getProjectByCaseStudySlug } from "@/content/portfolio";
 import { CaseStudyMeta } from "@/components/shared/CaseStudyMeta";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
@@ -22,21 +24,8 @@ export default function CaseStudy() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? getProjectByCaseStudySlug(slug) : undefined;
 
-  if (!slug) {
-    return <Navigate to="/" replace />;
-  }
-
   if (!project?.caseStudy) {
-    return (
-      <main className="min-h-screen section-pad bg-background">
-        <div className="content-shell max-w-3xl">
-          <p className="text-muted-foreground mb-6">Case study not found.</p>
-          <Button asChild variant="outline">
-            <HomeSectionLink section="#projects">Back to projects</HomeSectionLink>
-          </Button>
-        </div>
-      </main>
-    );
+    return <NotFound />;
   }
 
   const study = project.caseStudy;
@@ -44,20 +33,23 @@ export default function CaseStudy() {
   return (
     <>
       <CaseStudyMeta project={project} />
-      <header className="border-b border-border/50 bg-background/92 backdrop-blur-sm sticky top-0 z-50">
-        <div className="content-shell flex items-center justify-between py-4">
-          <HomeSectionLink
-            section="#projects"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
-          >
-            <ArrowLeft size={18} aria-hidden />
-            Projects
-          </HomeSectionLink>
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <main className="section-pad bg-background">
+      <PageLayout
+        className="section-pad"
+        header={
+          <header className="border-b border-border/50 bg-background/92 backdrop-blur-sm sticky top-0 z-50">
+            <div className="content-shell flex items-center justify-between py-4">
+              <HomeSectionLink
+                section="#projects"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary transition-colors"
+              >
+                <ArrowLeft size={18} aria-hidden />
+                Projects
+              </HomeSectionLink>
+              <ThemeToggle />
+            </div>
+          </header>
+        }
+      >
         <article className="content-shell max-w-3xl">
           <p className="font-mono text-sm text-primary mb-3">Case study</p>
           <h1 className="text-3xl md:text-4xl font-extrabold mb-4 font-[family-name:var(--font-display)] text-balance">
@@ -130,7 +122,7 @@ export default function CaseStudy() {
 
           <ProofActions project={project} />
         </article>
-      </main>
+      </PageLayout>
     </>
   );
 }
