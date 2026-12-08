@@ -1,10 +1,10 @@
-import { processContactSubmission, type ContactPayload } from "../server/contact/process-contact.js";
+import { processContactSubmission } from "./_lib/contact.js";
 
 /** Vercel Web handlers: one named export per HTTP method; other methods get 405 from the platform. */
 export async function POST(request: Request): Promise<Response> {
-  let payload: ContactPayload = {};
+  let payload: unknown = {};
   try {
-    payload = ((await request.json()) ?? {}) as ContactPayload;
+    payload = await request.json();
   } catch {
     // Unreadable body: fall through so validation answers with 400.
   }

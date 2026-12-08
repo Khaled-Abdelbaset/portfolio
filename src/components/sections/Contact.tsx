@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { contactInfo, socialLinks } from "@/content/portfolio";
-import { contactFormSchema, type ContactFormValues } from "@/lib/contact-form-schema";
+import { contactFormSchema, type ContactFormValues } from "@shared/contact-schema";
 import { submitContactForm } from "@/lib/submit-contact-form";
 import { Section } from "@/components/shared/Section";
 import { SectionHeader } from "@/components/shared/SectionHeader";

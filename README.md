@@ -69,6 +69,8 @@ src/components/
   ui/                  shadcn primitives
 src/pages/             Index, CaseStudy, Privacy, Terms, NotFound
 src/hooks/             useTypewriter, useScrollSpy, useScrollHomeHash
+api/                   Vercel functions (_lib/ holds non-route code)
+shared/                code used by both the browser and api/
 ```
 
 `PRODUCT.md` — product goals. `DESIGN.md` — visual tokens and patterns.
