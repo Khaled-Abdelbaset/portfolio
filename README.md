@@ -93,6 +93,8 @@ Set these under Project → Settings → Environment Variables, then redeploy:
 | `CONTACT_TO_EMAIL` | Inbox for messages |
 | `CONTACT_FROM_EMAIL` | Verified Resend sender. With the sandbox sender `onboarding@resend.dev`, Resend only delivers to the account owner's address |
 
+The endpoint accepts same-origin JSON up to 32 KB and has a honeypot field. It has **no rate limiting** yet; add a Vercel Firewall rate-limit rule for `/api/contact` if spam appears.
+
 **Local:** `npx vercel dev` (plain `npm run dev` does not serve `/api/contact`).
 
 ---
