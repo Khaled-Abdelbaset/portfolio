@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Vite 7, React 19, TypeScript, Tailwind CSS 4, React Router, React Hook Form + Zod, next-themes. Content in `src/content/portfolio.ts`. Deploy target: static build (Netlify-compatible contact form).
+Vite 7, React 19, TypeScript, Tailwind CSS 4, React Router, React Hook Form + Zod, next-themes. Content in `src/content/`. Deploy target: static build (Netlify-compatible contact form).
 
 ## Users
 
