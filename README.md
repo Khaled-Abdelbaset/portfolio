@@ -7,7 +7,7 @@ Software engineer portfolio (frontend-focused). One page for experience, project
 | | |
 |---|---|
 | **Repo** | https://github.com/Khaled-Abdelbaset/portfolio |
-| **CV (PDF)** | On the live site: `/Khaled_Abdelbaset_Soliman_Resume.pdf` (source: `main.cv.tex`; header portfolio link → [Vercel `/#projects`](https://portfolio-tau-bay-23.vercel.app/#projects)) |
+| **CV** | Google Drive link in `siteMeta.cvDownloadUrl` (LaTeX source: `docs/cv/main.cv.tex`) |
 | **LinkedIn** | https://www.linkedin.com/in/khaled-abdelbaset/ |
 | **Email** | khaledabdelbaset98@gmail.com |
 

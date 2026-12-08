@@ -16,7 +16,7 @@ const rawPortfolio = {
     whatsappNumber: "+201554660341",
     whatsappMessage: "Hello! I came across your portfolio and would love to connect with you.",
     logoMonogram: "KA",
-    cvDownloadUrl: "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view?usp=drive_link",
+    cvDownloadUrl: "https://drive.google.com/file/d/1--o3wF_pm7-4udIBfiD5SH-4YSoViTHj/view",
     liveUrl: "https://portfolio-tau-bay-23.vercel.app",
     repoUrl: "https://github.com/Khaled-Abdelbaset/portfolio",
     email: "khaledabdelbaset98@gmail.com",
