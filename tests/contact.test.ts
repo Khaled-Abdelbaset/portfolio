@@ -8,8 +8,14 @@ const valid = {
   message: "A message that is long enough.",
 };
 
-const post = (body: string) =>
-  POST(new Request("http://localhost/api/contact", { method: "POST", body }));
+const post = (body: string, headers: Record<string, string> = {}) =>
+  POST(
+    new Request("http://localhost/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", ...headers },
+      body,
+    }),
+  );
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -51,6 +57,20 @@ describe("/api/contact", () => {
       expect(fetchMock).not.toHaveBeenCalled();
     },
   );
+
+  it.each([
+    [403, { Origin: "https://evil.example" }, JSON.stringify(valid)],
+    [415, { "Content-Type": "text/plain" }, JSON.stringify(valid)],
+    [413, {}, JSON.stringify({ ...valid, message: "x".repeat(40_000) })],
+  ])("refuses the request with %i before sending", async (status, headers, body) => {
+    expect((await post(body, headers)).status).toBe(status);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("accepts its own origin and a long non-Latin message", async () => {
+    const body = JSON.stringify({ ...valid, message: "م".repeat(5000) });
+    expect((await post(body, { Origin: "http://localhost" })).status).toBe(200);
+  });
 
   it("returns 503 when email is not configured", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
