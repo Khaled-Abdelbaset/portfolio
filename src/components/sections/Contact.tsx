@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Mail, MapPin, Phone, Send } from "lucide-react";
-import { useRef, useState } from "react";
+import { useState, type BaseSyntheticEvent } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { contactInfo, socialLinks } from "@/content/portfolio";
@@ -31,7 +31,6 @@ const contactIcons = {
 
 export function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const honeypotRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactFormSchema),
@@ -43,10 +42,11 @@ export function Contact() {
     },
   });
 
-  const onSubmit = async (values: ContactFormValues) => {
+  const onSubmit = async (values: ContactFormValues, event?: BaseSyntheticEvent) => {
     setIsSubmitting(true);
     try {
-      await submitContactForm(values, honeypotRef.current?.value ?? "");
+      const formData = new FormData(event?.target as HTMLFormElement);
+      await submitContactForm(values, String(formData.get("bot-field") ?? ""));
 
       toast.success("Message sent!", {
         description: "Thanks for reaching out. I'll get back to you soon.",
@@ -128,7 +128,7 @@ export function Contact() {
             <p className="hidden" aria-hidden tabIndex={-1}>
               <label>
                 Don&apos;t fill this out:{" "}
-                <input ref={honeypotRef} name="bot-field" tabIndex={-1} autoComplete="off" />
+                <input name="bot-field" tabIndex={-1} autoComplete="off" />
               </label>
             </p>
 
