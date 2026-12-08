@@ -12,6 +12,11 @@ export function getCanonicalUrl(): string | null {
   return siteMeta.liveUrl.trim() ? siteMeta.liveUrl : null;
 }
 
+export function getPageUrl(path: string): string {
+  const base = getCanonicalUrl() ?? window.location.origin;
+  return new URL(path, base).href;
+}
+
 export function getOgImageUrl(): string | null {
   const raw = siteMeta.ogImageUrl.trim();
   if (!raw) return null;
@@ -36,9 +41,11 @@ export function getCaseStudyPageTitle(projectTitle: string): string {
   return `${projectTitle} | ${siteMeta.name}`;
 }
 
+const MAX_DESCRIPTION = 160;
+
 export function getCaseStudyDescription(summary: string, problem: string): string {
-  const clipped = problem.length > 155 ? `${problem.slice(0, 152)}…` : problem;
-  return `${summary} ${clipped}`;
+  const full = `${summary} ${problem}`;
+  return full.length > MAX_DESCRIPTION ? `${full.slice(0, MAX_DESCRIPTION - 1).trimEnd()}…` : full;
 }
 
 export function getPersonJsonLd(): Record<string, unknown> {

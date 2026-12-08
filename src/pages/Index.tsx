@@ -5,8 +5,9 @@ import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
 import { Skills } from "@/components/sections/Skills";
-import { DocumentMeta } from "@/components/shared/DocumentMeta";
-import { SkipLink } from "@/components/shared/SkipLink";
+import { PageMeta } from "@/components/shared/PageMeta";
+import { getMetaDescription, getPageTitle, getPersonJsonLd } from "@/lib/seo";
+import { PageLayout } from "@/components/layout/PageLayout";
 import { useScrollHomeHash } from "@/hooks/useScrollHomeHash";
 
 const Index = () => {
@@ -14,17 +15,18 @@ const Index = () => {
 
   return (
     <>
-      <DocumentMeta />
-      <SkipLink />
-      <main id="main-content" tabIndex={-1} className="min-h-screen bg-background outline-none">
-        <Navbar />
+      <PageMeta title={getPageTitle()} description={getMetaDescription()} path="/" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getPersonJsonLd()) }}
+      />
+      <PageLayout header={<Navbar />} footer={<Footer />} className="min-h-screen">
         <Hero />
         <Skills />
         <Experience />
         <Projects />
         <Contact />
-        <Footer />
-      </main>
+      </PageLayout>
     </>
   );
 };

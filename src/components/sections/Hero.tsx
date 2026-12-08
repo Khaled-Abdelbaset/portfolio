@@ -1,5 +1,7 @@
 import { Download, MapPin } from "lucide-react";
 import { roles, siteMeta, socialLinks } from "@/content/portfolio";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { getWhatsAppUrl } from "@/lib/contact-links";
 import { useTypewriter } from "@/hooks/useTypewriter";
 import { SocialLinks } from "@/components/shared/SocialLinks";
 
@@ -29,28 +31,14 @@ export function Hero() {
             </div>
             <div className="inline-flex items-center gap-2 animate-fade-in">
               <a
-                href={`https://wa.me/${siteMeta.whatsappNumber}?text=${encodeURIComponent(siteMeta.whatsappMessage)}`}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`WhatsApp ${siteMeta.whatsappNumber}`}
+                aria-label="WhatsApp me"
                 title="WhatsApp me"
                 className="inline-flex items-center gap-2 p-2 rounded-full border border-primary/25 bg-card hover:bg-primary/10 transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="24"
-                  height="24"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  className="text-primary"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
-                  <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
-                </svg>
+                <WhatsAppIcon className="text-primary" />
               </a>
             </div>
           </div>

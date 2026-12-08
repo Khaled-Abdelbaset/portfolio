@@ -11,7 +11,7 @@ import CaseStudy from "./pages/CaseStudy";
  * SPA shell with hash-based in-page navigation for the portfolio sections.
  */
 const App = () => (
-  <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+  <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
     <Toaster />
     <BrowserRouter>
       <Routes>
