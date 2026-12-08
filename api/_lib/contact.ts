@@ -2,13 +2,18 @@ import { contactFormSchema } from "../../shared/contact-schema.js";
 
 export type ContactApiResult = {
   status: number;
-  body: { ok?: true; error?: string };
+  body: { ok?: true; error?: string; fields?: Record<string, string[] | undefined> };
 };
 
 function isHoneypotFilled(payload: unknown): boolean {
   if (typeof payload !== "object" || payload === null) return false;
   const { botField } = payload as { botField?: unknown };
   return typeof botField === "string" && botField.trim() !== "";
+}
+
+/** Line breaks in header-like values could forge extra lines in the email. */
+function toSingleLine(value: string): string {
+  return value.replace(/[\r\n]+/g, " ");
 }
 
 export async function processContactSubmission(payload: unknown): Promise<ContactApiResult> {
@@ -19,9 +24,17 @@ export async function processContactSubmission(payload: unknown): Promise<Contac
   const parsed = contactFormSchema.safeParse(payload);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
-    return { status: 400, body: { error: `${issue.path.join(".") || "body"}: ${issue.message}` } };
+    return {
+      status: 400,
+      body: {
+        error: `${issue.path.join(".") || "body"}: ${issue.message}`,
+        fields: parsed.error.flatten().fieldErrors,
+      },
+    };
   }
-  const { name, email, subject, message } = parsed.data;
+  const { email, message } = parsed.data;
+  const name = toSingleLine(parsed.data.name);
+  const subject = toSingleLine(parsed.data.subject);
 
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL;

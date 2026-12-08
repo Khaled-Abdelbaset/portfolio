@@ -72,6 +72,19 @@ describe("/api/contact", () => {
     expect((await post(body, { Origin: "http://localhost" })).status).toBe(200);
   });
 
+  it("keeps the subject and name on one line", async () => {
+    await post(JSON.stringify({ ...valid, name: "Ada\nBcc: x", subject: "Hi\r\nthere" }));
+
+    const sent = JSON.parse(String(fetchMock.mock.calls[0]?.[1]?.body));
+    expect(sent.subject).toBe("[Portfolio] Hi there");
+    expect(sent.text).toContain("Name: Ada Bcc: x");
+  });
+
+  it("reports which fields failed", async () => {
+    const response = await post(JSON.stringify({ ...valid, email: "nope" }));
+    expect(await response.json()).toMatchObject({ fields: { email: expect.any(Array) } });
+  });
+
   it("returns 503 when email is not configured", async () => {
     vi.stubEnv("RESEND_API_KEY", "");
     expect((await post(JSON.stringify(valid))).status).toBe(503);
