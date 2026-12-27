@@ -164,6 +164,37 @@ export const projects = [
     },
   },
   {
+    id: "focus-planner",
+    title: "Focus Planner - Study Plan Platform",
+    description:
+      "Full-stack learning platform where learners follow structured study plans and track progress, and admins manage the content. I built both halves: a Next.js frontend and a NestJS API on MySQL.",
+    highlights: [
+      "Learner side: plan catalog, day-by-day workspace, progress tracking, bookmarks, notifications and certificates",
+      "Admin side: user approval, plan and day editor, cohorts and content access, with roles enforced in the API",
+      "NestJS REST API with JWT auth, role-based access and 100+ endpoints documented in Swagger/OpenAPI",
+      "37-model relational schema in Prisma on MySQL, started locally with Docker Compose",
+      "Forms validated with Zod, server data cached with TanStack Query, GitHub Actions CI on both repositories",
+    ],
+    tech: [
+      "Next.js 15",
+      "React 19",
+      "TypeScript",
+      "Tailwind 4",
+      "TanStack Query",
+      "NestJS 11",
+      "Prisma",
+      "MySQL",
+      "JWT",
+      "Docker",
+    ],
+    featured: true,
+    liveUrl: null,
+    githubUrl: "https://github.com/Khaled-Abdelbaset/focus-planner-frontend",
+    proofNote:
+      "Both halves are public. The link opens the frontend; the API is in a second repository, github.com/Khaled-Abdelbaset/focus-planner-backend.",
+    caseStudy: null,
+  },
+  {
     id: "saaf",
     title: "SAAF - Fund Management Platform",
     description:
